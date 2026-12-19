@@ -1,0 +1,107 @@
+{
+  "format": "9:16",
+  "lang": "en",
+  "seconds": 5,
+  "fps": 30,
+  "era": "Sterzing",
+  "source": "examples/village/build.py",
+  "rights": "demo",
+  "focus": "Follow the road across the bridge and through the gate",
+  "world": "examples/village/site.json",
+  "spatial": {
+    "level": "diorama",
+    "reason": "inside",
+    "site": "sterzing",
+    "precision": "approximate",
+    "before": "The road reaches the bridge",
+    "after": "The road passes the town gate"
+  },
+  "camera": [
+    [
+      0,
+      184,
+      -129,
+      162,
+      100,
+      -47,
+      10
+    ],
+    [
+      2.5,
+      135,
+      -140,
+      182,
+      34,
+      -46,
+      10
+    ],
+    [
+      5,
+      100,
+      -153,
+      212,
+      -14,
+      -35,
+      12
+    ]
+  ],
+  "sun": [
+    0.82,
+    0.35,
+    0.6
+  ],
+  "clouds": 0.82,
+  "probe": {
+    "times": [
+      0.83,
+      2.5,
+      4.43
+    ],
+    "points": [
+      [
+        121,
+        -48,
+        11
+      ],
+      [
+        34,
+        -48,
+        26
+      ],
+      [
+        -49,
+        -47,
+        10
+      ]
+    ],
+    "portal": [
+      [
+        34,
+        -52,
+        9
+      ],
+      [
+        34,
+        -44,
+        9
+      ]
+    ]
+  },
+  "layers": [
+    {
+      "kind": "world",
+      "cue": "Reveal the town and bridge",
+      "in": 0,
+      "out": 5
+    },
+    {
+      "kind": "route",
+      "cue": "Pass through the gate",
+      "style": "gold",
+      "path3d": "cache/village/crossing.npy",
+      "land": 4.64,
+      "in": 0,
+      "out": 5
+    }
+  ]
+}

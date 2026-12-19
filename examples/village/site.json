@@ -1,0 +1,39 @@
+{
+  "site": "sterzing",
+  "era": "Sterzing",
+  "rights": "demo",
+  "units": "m",
+  "objects": [
+    {
+      "kind": "terrain",
+      "mesh": "cache/village/Meadow.npz",
+      "texture": "cache/village/Meadow.png",
+      "source": "examples/village/build.py",
+      "license": "MIT + terrain credits in CREDITS.md"
+    },
+    {
+      "kind": "structure",
+      "mesh": "cache/village/Town.npz",
+      "texture": "cache/village/Town.png",
+      "source": "examples/village/build.py",
+      "license": "MIT + terrain credits in CREDITS.md"
+    },
+    {
+      "kind": "water",
+      "mesh": "cache/village/Stream.npz",
+      "texture": "cache/village/Stream.png",
+      "source": "examples/village/build.py",
+      "license": "MIT + terrain credits in CREDITS.md"
+    },
+    {
+      "kind": "trees",
+      "mesh": "cache/village/Grove.npz",
+      "texture": "cache/village/Grove.png",
+      "source": "examples/village/build.py",
+      "license": "MIT + terrain credits in CREDITS.md"
+    }
+  ],
+  "source": "examples/village/build.py",
+  "license": "MIT + terrain credits in CREDITS.md",
+  "precision": "approximate"
+}

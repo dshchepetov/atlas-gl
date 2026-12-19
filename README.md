@@ -1,0 +1,75 @@
+# Atlas GL
+
+**Follow one route from a map of the Alps to a bridge in a miniature town.**
+
+[![An amber route crosses a stone bridge, disappears beneath a gate and turns into the town square](docs/crossing.gif)](https://github.com/dshchepetov/atlas-gl/releases/latest)
+
+[**Download the source**](https://github.com/dshchepetov/atlas-gl/releases/latest/download/atlas-gl.zip) · [30s film in English](https://github.com/dshchepetov/atlas-gl/releases/latest/download/Atlas-GL-EN.mp4) · [Ролик на русском](https://github.com/dshchepetov/atlas-gl/releases/latest/download/Atlas-GL-RU.mp4) · [Руководство на русском](README.ru.md)
+
+Atlas GL is a Python and OpenGL renderer for animated maps, mountain routes and miniature landscapes. You direct the lens and time the route in a JSON file. Atlas renders a PNG or H.264 video on your GPU. All five example shots run offline after setup, including the town inspired by Sterzing (Vipiteno), South Tyrol.
+
+| [Overview](examples/overview.json) | [Terrain](examples/terrain.json) | [Diorama](examples/diorama.json) |
+| --- | --- | --- |
+| ![Venice to the Alps](docs/overview.jpg) | ![Road climbing a valley](docs/terrain.jpg) | ![The gateway and the square](docs/diorama.jpg) |
+| Put two places in context. Draw a route and keep names anchored to the map. | Lower the camera to reveal the grade, a bend or a hidden pass. | Follow a path in metres. Walls and roofs hide the ribbon until it comes out the other side. |
+
+## Render the bridge
+
+You need 64-bit **Python 3.11+** (tested on 3.13), a working **OpenGL 4.5 core** graphics driver and a desktop session. For video, put **FFmpeg with libx264** on your PATH. PNG previews work without FFmpeg. The demo builds its own town with NumPy. No API key, Blender or game editor is needed.
+
+Unzip the [release](https://github.com/dshchepetov/atlas-gl/releases/latest) and open a terminal in the folder containing `atlas.py`. Alternatively, clone the repository.
+
+```sh
+git clone https://github.com/dshchepetov/atlas-gl.git
+cd atlas-gl
+```
+
+On Windows PowerShell, use the virtual environment directly.
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe atlas.py doctor
+.\.venv\Scripts\python.exe atlas.py demo diorama --draft --frame 7.8
+.\.venv\Scripts\python.exe atlas.py demo diorama
+```
+
+On Linux with a graphics session, use `python3 -m venv .venv` and `source .venv/bin/activate`. Then run the following.
+
+```sh
+python -m pip install -r requirements.txt
+python atlas.py doctor
+python atlas.py demo diorama --draft --frame 7.8
+python atlas.py demo diorama
+```
+
+Open **`output/diorama.mp4`**. The first run builds the meshes under `cache/village/`. Give it a little time. The ten-second shot has about 8.85 million triangles including the valley and trees. The full render works internally at 3840 × 2160 with three time samples before downsampling to 1080p. Use `--draft` for native resolution and a single exposure.
+
+## Explore the other shots
+
+The commands below assume the environment is active. In PowerShell you can keep using `.\.venv\Scripts\python.exe` in place of `python`.
+
+```sh
+python atlas.py demo overview --draft
+python atlas.py demo terrain --frame 1.8 3.6 6.8
+python atlas.py demo flyover
+python atlas.py demo portrait --draft
+python atlas.py render examples/diorama.json --name crossing-v2
+```
+
+* **Preview** several instants with `--frame` in seconds. Repeating a preview replaces its PNGs. For another MP4 take, choose a new `--name`.
+* **Change the shot** by copying a JSON file inside the checkout. Move camera keys or edit the route. See [the scene guide](docs/SCENES.md).
+* **Rebuild the trailer** with its original titles and synthesized score using [these six commands](docs/SCENES.md#rebuild-the-showreel).
+* **Check the render** in its `.atlas.json` sidecar. It includes timings, input digests, frame count, graphics device, and spatial checks where requested.
+
+## Compatibility and scope
+
+The reference run used Windows x64, Python 3.13 and an RTX 4090. Other GPUs and Linux have not been qualified for this release. The town uses 8192-pixel shadow maps and large meshes. Draft mode reduces render cost but keeps the same scene geometry. Native macOS OpenGL cannot provide the requested 4.5 context. See [troubleshooting](docs/SCENES.md#troubleshooting).
+
+The town plan and the paths are artistic examples. The three views use separate camera tracks and routes. The terrain is exaggerated for readability. For historical use, check dates, alignments and assets against your own evidence.
+
+## Source and credits
+
+Start with [the command line](atlas.py), [the render passes](atlas_gl/render.py), [map layers](atlas_gl/sequence.py), [metre-scale scenes](atlas_gl/world.py) and [the town generator](examples/village/town.py). To run the offline tests, use `python -m unittest discover -s tests`.
+
+Original code and shaders are available under the [MIT license](LICENSE). See [credits and redistribution](CREDITS.md) for elevation data, Natural Earth masks, Poly Haven materials and fonts. Terrain by Mapzen and the providers listed there.

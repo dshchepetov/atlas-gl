@@ -1,0 +1,98 @@
+[
+  {
+    "file": "grass_path_2_diff_1k.jpg",
+    "sha256": "7f30b163739435c11f500f3818c7bb4922bab5f2734cc9ba6dd36817f0c9a8ab",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_path_2/grass_path_2_diff_1k.jpg",
+    "asset": "https://polyhaven.com/a/grass_path_2",
+    "license": "CC0",
+    "terms": "https://polyhaven.com/license"
+  },
+  {
+    "file": "grass_path_2_nor_gl_1k.jpg",
+    "sha256": "4f6e911619d4c79a6bc340a64eac1e5fcbae8e54ea2674ed1892f6a9a1dfb5fa",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_path_2/grass_path_2_nor_gl_1k.jpg",
+    "asset": "https://polyhaven.com/a/grass_path_2",
+    "license": "CC0",
+    "terms": "https://polyhaven.com/license"
+  },
+  {
+    "file": "grass_path_2_rough_1k.jpg",
+    "sha256": "2aaf4400e7892d643a4f64d7347f2a0ca65051b5cb0c1b5d0ef383a65a5fa172",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_path_2/grass_path_2_rough_1k.jpg",
+    "asset": "https://polyhaven.com/a/grass_path_2",
+    "license": "CC0",
+    "terms": "https://polyhaven.com/license"
+  },
+  {
+    "file": "grass_path_2_disp_1k.jpg",
+    "sha256": "259e38a84e4f715c81eed5ed7d675001a8580e3a4dbe03499e6892269ba38ebb",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_path_2/grass_path_2_disp_1k.jpg",
+    "asset": "https://polyhaven.com/a/grass_path_2",
+    "license": "CC0",
+    "terms": "https://polyhaven.com/license"
+  },
+  {
+    "file": "rock_face_03_diff_1k.jpg",
+    "sha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_diff_1k.jpg",
+    "asset": "https://polyhaven.com/a/rock_face_03",
+    "license": "CC0",
+    "terms": "https://polyhaven.com/license"
+  },
+  {
+    "file": "rock_face_03_nor_gl_1k.jpg",
+    "sha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_nor_gl_1k.jpg",
+    "asset": "https://polyhaven.com/a/rock_face_03",
+    "license": "CC0",
+    "terms": "https://polyhaven.com/license"
+  },
+  {
+    "file": "rock_face_03_rough_1k.jpg",
+    "sha256": "9e3d9a2fd75244892e7acb6bab2eaed1279299510a7970672c0ee27ff1c19fea",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_rough_1k.jpg",
+    "asset": "https://polyhaven.com/a/rock_face_03",
+    "license": "CC0",
+    "terms": "https://polyhaven.com/license"
+  },
+  {
+    "file": "rock_face_03_disp_1k.jpg",
+    "sha256": "fb053bfd46cef976da9cfee67f045367469cddd69469dcacd67d3fca4bd41545",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_disp_1k.jpg",
+    "asset": "https://polyhaven.com/a/rock_face_03",
+    "license": "CC0",
+    "terms": "https://polyhaven.com/license"
+  },
+  {
+    "file": "snow_02_diff_1k.jpg",
+    "sha256": "523a4e69c90b96d787dd69b897f29a2b3761a017024405c60aa630d1e8e9009a",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_diff_1k.jpg",
+    "asset": "https://polyhaven.com/a/snow_02",
+    "license": "CC0",
+    "terms": "https://polyhaven.com/license"
+  },
+  {
+    "file": "snow_02_nor_gl_1k.jpg",
+    "sha256": "9495ec680616b8340e2cbecbd151bff84c690cfad4209e90cc98d2d0ba81f810",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_nor_gl_1k.jpg",
+    "asset": "https://polyhaven.com/a/snow_02",
+    "license": "CC0",
+    "terms": "https://polyhaven.com/license"
+  },
+  {
+    "file": "snow_02_rough_1k.jpg",
+    "sha256": "b6dea8039ac2a5beaed6fd41834fb55540cc76b492edd1d48ba2da2f30f1cb75",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_rough_1k.jpg",
+    "asset": "https://polyhaven.com/a/snow_02",
+    "license": "CC0",
+    "terms": "https://polyhaven.com/license"
+  },
+  {
+    "file": "snow_02_disp_1k.jpg",
+    "sha256": "aa3e8bcb3158bd27ce69c60aa6ba73370c3f15009788d4b95371e53b4d8e6214",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_disp_1k.jpg",
+    "asset": "https://polyhaven.com/a/snow_02",
+    "license": "CC0",
+    "terms": "https://polyhaven.com/license"
+  }
+]

@@ -1,0 +1,131 @@
+{
+  "format": "16:9",
+  "seconds": 7,
+  "fps": 30,
+  "era": "Alps",
+  "focus": "Follow the path towards the pass",
+  "lang": "en",
+  "rights": "demo",
+  "source": "Illustrative path on Mapzen elevation and Natural Earth land. See CREDITS.md",
+  "origin": [
+    11.38,
+    46.17
+  ],
+  "width_km": 938,
+  "map_data": "assets/maps/alps.npz",
+  "snow_m": 2100,
+  "clouds": 0.65,
+  "vegetation": 0.85,
+  "sun": [
+    -0.62,
+    0.62,
+    0.49
+  ],
+  "relief": 0.019,
+  "camera": [
+    [
+      0,
+      11.35,
+      45.58,
+      740,
+      17,
+      5
+    ],
+    [
+      3.6,
+      11.51,
+      45.9,
+      525,
+      24,
+      1
+    ],
+    [
+      7,
+      11.42,
+      46.8,
+      295,
+      36,
+      -9
+    ]
+  ],
+  "layers": [
+    {
+      "kind": "route",
+      "cue": "North towards the pass",
+      "in": 0,
+      "out": 7,
+      "land": 6.35,
+      "style": "gold",
+      "path": [
+        [
+          12.25,
+          45.49
+        ],
+        [
+          11.88,
+          45.41
+        ],
+        [
+          11.53,
+          45.55
+        ],
+        [
+          11,
+          45.44
+        ],
+        [
+          11.04,
+          45.9
+        ],
+        [
+          11.12,
+          46.07
+        ],
+        [
+          11.33,
+          46.5
+        ],
+        [
+          11.65,
+          46.72
+        ],
+        [
+          11.43,
+          46.89
+        ]
+      ]
+    },
+    {
+      "kind": "label",
+      "cue": "Identify the town",
+      "text": "Venezia",
+      "ll": [
+        12.28,
+        45.46
+      ],
+      "offset": [
+        120,
+        22
+      ],
+      "size": 55,
+      "in": 0,
+      "out": 4.6
+    },
+    {
+      "kind": "label",
+      "cue": "Identify the town",
+      "text": "Sterzing",
+      "ll": [
+        11.43,
+        46.89
+      ],
+      "offset": [
+        -116,
+        -38
+      ],
+      "size": 55,
+      "in": 2.65,
+      "out": 7
+    }
+  ]
+}
