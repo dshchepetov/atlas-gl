@@ -32,9 +32,10 @@ for part in ["stage", "layers", "town", "fir"]:
     subprocess.run([sys.executable, "-B", str(here / (part + ".py"))], check=True)
 # Ease the road off the bridge deck. A hard height clamp makes a kink in a low shot.
 route = np.load(out / "route.npy", allow_pickle=False)[1460:1817].copy()
-gate = (route[:, 0] > 12) & (route[:, 0] < 52)
-# Match the smooth ramp in layers.paving, keeping the luminous line above it.
-t = np.clip((route[gate, 0] - 14) / 19.6, 0, 1)
+gate = (route[:, 0] > -8) & (route[:, 0] < 60)
+# Spread the descent across the approach. At bridge height, mirroring the
+# steep ramp exactly makes the ribbon double back in the camera projection.
+t = np.clip((route[gate, 0] + 6) / 62, 0, 1)
 route[gate, 2] = 8.2 + 2.3 * t * t * (3 - 2 * t)
 np.save(out / "crossing.npy", route)
 marker.write_text(digest.hexdigest())

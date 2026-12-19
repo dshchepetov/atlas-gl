@@ -1,35 +1,47 @@
-// Screen-constant width, perspective depth. The actual buildings occlude the trail.
+// Project a depth-tested strip. The extra rows extend beyond the endpoints
+// in output pixels, so the two half-discs stay round at any viewing angle.
 #ifdef VERTEX
 uniform mat4 vp;
 uniform vec2 canvas;
+uniform float lastRow;
+uniform vec3 tip, tipTangent;
 layout(location=0) in vec3 point;
 layout(location=1) in vec3 tangent;
-layout(location=2) in vec2 sideAndDistance;
-noperspective out float across;
-out float distanceAlong;
-void main(){
-    vec4 a=vp*vec4(point,1.), b=vp*vec4(point+tangent,1.);
-    vec2 dir=normalize((b.xy*a.w-a.xy*b.w)*canvas+vec2(.0000001));
-    across=sideAndDistance.x;
-    distanceAlong=sideAndDistance.y;
-    a.xy+=vec2(-dir.y,dir.x)*across*2./canvas*a.w;
-    gl_Position=a;
+noperspective out vec2 local;
+noperspective out vec2 fromTip;
+
+void main() {
+    float row = float(gl_VertexID / 2 - 1);
+    float side = (gl_VertexID % 2 == 0) ? -1.0 : 1.0;
+    vec4 head = vp * vec4(tip, 1.);
+    vec4 a = row >= lastRow ? head : vp * vec4(point, 1.);
+    vec4 d = vp * vec4(row >= lastRow ? tipTangent : tangent, 0.);
+    vec2 axis = (d.xy * a.w - a.xy * d.w) * canvas;
+    vec2 dir = dot(axis, axis) > 1e-14 ? normalize(axis) : vec2(1., 0.);
+    float extension = row < 0. ? -1. : (row > lastRow ? 1. : 0.);
+    local = vec2(side, extension) * 22.;
+    vec2 offset = vec2(-dir.y, dir.x) * local.x + dir * local.y;
+    a.xy += offset * 2. * a.w / canvas;
+    fromTip = head.w > 0. && abs(a.w) > 1e-6
+        ? (a.xy / a.w - head.xy / head.w) * canvas * .5 : vec2(1e4);
+    gl_Position = a;
 }
 #else
-noperspective in float across;
-in float distanceAlong;
-uniform float progress,opacity;
+noperspective in vec2 local;
+noperspective in vec2 fromTip;
+uniform float opacity;
 out vec4 color;
-void main(){
-    if(distanceAlong>progress)discard;
-    float x=abs(across);
-    float head=exp(-max(0.,progress-distanceAlong)*160.);
-    // Keep an amber keyline around the light core even on sunlit stone.
-    float core=1.-smoothstep(1.7,3.3,x);
-    float edge=1.-smoothstep(4.0,6.6,x);
-    float glow=exp(-x*.16);
-    vec3 ink=mix(vec3(.32,.048,.009),vec3(3.9,.46,.016),edge);
-    color=vec4(mix(ink,vec3(5.,3.1,.86),core),
-               opacity*clamp(edge+.83*glow+head*.44,0.,1.));
+
+void main() {
+    // Inside the strip local.y is zero. On the caps this becomes radial distance.
+    float x = length(local);
+    float r2 = dot(fromTip, fromTip);
+    float focus = exp(-r2 / 105.);
+    float core = 1. - smoothstep(1.7, 3.3, x - 2.1 * focus);
+    float rim = 1. - smoothstep(4., 6.6, x - 3.4 * focus);
+    float glow = .7 * exp(-x * .17) + .4 * exp(-r2 / 208.);
+    vec3 amber = mix(vec3(.58,.095,.006), vec3(3.9,.46,.016), rim);
+    vec3 light = mix(amber, vec3(5.,3.1,.86) + focus * vec3(1.,1.4,1.3), core);
+    color = vec4(light, opacity * min(1., rim + glow) * (1. - smoothstep(15., 21., x)));
 }
 #endif
