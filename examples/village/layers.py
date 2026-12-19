@@ -153,5 +153,30 @@ def terrain():
     save("Stream", water)
 
 
+def paving():
+    """A coursed stone street with a shallow ramp from the gate to the square."""
+    x, y = np.meshgrid(np.linspace(-78, 33.6, 321), np.linspace(-59, 20, 245))
+    z = 6.67 + 2.22 * sm(14, 33.6, x)
+    v = np.stack([x, y, z], axis=-1)
+    uv = np.stack([(x + 78) / 111.6, (y + 59) / 79], axis=-1)
+    k = np.arange(x.size).reshape(x.shape)[:-1, :-1]
+    lane = np.abs(x[:-1, :-1] + 57) < 9.7
+    plaza = (y[:-1, :-1] < -34) & ((np.abs(y[:-1, :-1] + 48) < 4.03) | (x[:-1, :-1] < 11))
+    k = k[lane | plaza]
+    n = x.shape[1]
+    mesh("Paving", v, uv, np.c_[k, k + 1, k + n + 1, k, k + n + 1, k + n], True)
+    # Stagger the joints and bake a small bevel and wear into each block.
+    iy, ix = np.indices((1536, 2048), dtype="f4")
+    iy = iy / 6.4
+    ix = ix / 10.8 + 0.5 * (np.floor(iy) % 2)
+    tones = np.random.default_rng(42).normal(1, 0.092, (242, 194)).astype("f4")
+    value = tones[iy.astype(int), ix.astype(int)]
+    seam = np.minimum(0.5 - abs(ix % 1 - 0.5), 0.5 - abs(iy % 1 - 0.5))
+    value *= 0.55 + 0.45 * sm(0, 0.15, seam)
+    value += 0.035 * noise(2048, 720, 1536) + 0.049 * noise(2048, 42, 1536)
+    save("Paving", value[..., None] * np.array([158, 144, 122], "f4"))
+
+
 if __name__ == "__main__":
     terrain()
+    paving()

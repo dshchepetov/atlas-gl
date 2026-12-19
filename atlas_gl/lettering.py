@@ -9,6 +9,7 @@ from common import fontdir, getZ, mix, sm
 from glkit import attr, bind, glbuf, tex, u
 from OpenGL import GL as g
 from PIL import Image, ImageDraw, ImageFont
+from route_clip import visible_runs
 from scipy.ndimage import gaussian_filter1d
 
 import __main__ as c
@@ -161,14 +162,20 @@ def rule(p, w, op, angle=0.0):
 def trail(path, amount, op=1.0, style=0, gap=0, start=0, flat=False, contact=None):
     if op < 0.002 or amount < 0.002:
         return
-    pts = (
-        c.project(path, 0)
-        if flat
-        else c.project(path, gaussian_filter1d(np.maximum(getZ(c.hmap, path), 1.6), 13))
+    height = (
+        np.zeros(len(path)) if flat else gaussian_filter1d(np.maximum(getZ(c.hmap, path), 1.6), 13)
     )
+    endpoint = None
+    for pts, tip in visible_runs(path, height, amount, c.vp, c.canvas):
+        end = _stroke(pts, op, style, gap if tip else 0, start, contact if tip else None)
+        if tip:
+            endpoint = end
+    return endpoint
+
+
+def _stroke(pts, op, style, gap, start, contact):
     s = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=-1))]
-    x = np.clip(amount, 0, 1) * (len(path) - 1)
-    h = np.interp(x, np.arange(len(path)), s) - gap
+    h = s[-1] - gap
     if h < start + 1:
         return
     ds = np.linspace(start, h, min(2500, round((h - start) * 0.91) + 5))

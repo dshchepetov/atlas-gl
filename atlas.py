@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 ENGINE = ROOT / "atlas_gl"
-DEMOS = ("overview", "terrain", "diorama", "flyover", "portrait")
+DEMOS = ("overview", "terrain", "approach", "diorama", "gate", "flyover", "portrait")
 
 
 def doctor():

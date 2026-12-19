@@ -1,0 +1,161 @@
+{
+  "format": "16:9",
+  "lang": "en",
+  "seconds": 10,
+  "fps": 30,
+  "era": "Sterzing",
+  "source": "examples/village/build.py",
+  "rights": "demo",
+  "focus": "Look down the bridge towards the town gate",
+  "world": "examples/village/site.json",
+  "spatial": {
+    "level": "diorama",
+    "reason": "inside",
+    "site": "sterzing",
+    "precision": "approximate",
+    "before": "The road reaches the bridge",
+    "after": "The road passes the town gate"
+  },
+  "camera": [
+    [
+      0,
+      178,
+      -74,
+      55,
+      72,
+      -48,
+      13
+    ],
+    [
+      2,
+      156,
+      -63,
+      38,
+      61,
+      -47,
+      12
+    ],
+    [
+      3.3,
+      136,
+      -55,
+      26,
+      52,
+      -48,
+      10
+    ],
+    [
+      4.6,
+      107,
+      -47,
+      18,
+      34,
+      -48,
+      13
+    ],
+    [
+      5.75,
+      77,
+      -47.5,
+      14,
+      34,
+      -48,
+      11
+    ],
+    [
+      6.75,
+      49,
+      -48,
+      12.6,
+      12,
+      -48,
+      11
+    ],
+    [
+      7.35,
+      27,
+      -48,
+      12,
+      -28,
+      -48,
+      10
+    ],
+    [
+      8.3,
+      4,
+      -47,
+      16,
+      -44,
+      -43,
+      10
+    ],
+    [
+      10,
+      -5,
+      -59,
+      33,
+      -47,
+      -26,
+      13
+    ]
+  ],
+  "sun": [
+    0.82,
+    0.35,
+    0.6
+  ],
+  "clouds": 0.82,
+  "probe": {
+    "times": [
+      1.6,
+      5.25,
+      8.35
+    ],
+    "points": [
+      [
+        112,
+        -48,
+        11.9
+      ],
+      [
+        34,
+        -48,
+        12
+      ],
+      [
+        -45,
+        -48,
+        9.5
+      ]
+    ],
+    "portal": [
+      [
+        34,
+        -52,
+        9
+      ],
+      [
+        34,
+        -44,
+        9
+      ]
+    ]
+  },
+  "layers": [
+    {
+      "kind": "world",
+      "cue": "Reveal the town and bridge",
+      "in": 0,
+      "out": 10
+    },
+    {
+      "kind": "route",
+      "cue": "Pass through the gate",
+      "style": "gold",
+      "path3d": "cache/village/crossing.npy",
+      "land": 9.28,
+      "in": 0,
+      "out": 10
+    }
+  ]
+}

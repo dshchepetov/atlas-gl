@@ -1,4 +1,4 @@
-"""Cut the four original Atlas renders to a 30-second stereo showreel."""
+"""Cut the original Atlas renders to a 30-second stereo showreel."""
 
 import argparse
 import subprocess
@@ -7,7 +7,9 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+from gate_test import project_test
 from PIL import Image, ImageDraw, ImageFont
+from profile_data import profiles
 from score import score
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,26 +25,19 @@ FACES = {
     "mono": "IBMPlexMono-500-normal",
     "sans": "Oswald-500-normal",
 }
-COPY = {
-    "en": [
-        ("OVERVIEW", "Venice to the Alps"),
-        ("TERRAIN", "Up to the pass"),
-        ("DIORAMA", "From bridge to gate"),
-    ],
-    "ru": [
-        ("OVERVIEW    /    ОБЩАЯ КАРТА", "Из Венеции в Альпы"),
-        ("TERRAIN    /    РЕЛЬЕФ", "Подъём к перевалу"),
-        ("DIORAMA    /    ДИОРАМА", "Через мост и ворота"),
-    ],
-}
-# The second half of the establishing shot continues behind the end titles.
+
+# All frame numbers are local to the film. The two town cameras share scene time.
 CUTS = [
-    ("flyover", 0, 90, 0),
-    ("overview", 90, 300, 0),
-    ("terrain", 300, 525, 0),
-    ("diorama", 525, 825, 0),
-    ("flyover", 825, 900, 90),
+    ("flyover", 0, 60, 0),
+    ("overview", 60, 210, 60),
+    ("approach", 210, 495, 0),
+    ("diorama", 495, 593, 0),
+    ("gate", 593, 725, 98),
+    ("diorama", 725, 795, 230),
+    ("flyover", 795, 900, 60),
 ]
+STILLS = (29, 102, 185, 268, 355, 450, 551, 625, 689, 742, 840)
+CORAL = "#ff9578"
 
 
 def smooth(x):
@@ -83,31 +78,118 @@ def ridge(d, cx, cy, scale):
 
 @lru_cache(None)
 def plate(section, lang):
-    width, height = (W, 510) if section in (0, 4) else (1460, 205) if section > 0 else (360, 94)
-    im = Image.new("RGBA", (width * S, height * S))
+    ru = lang == "ru"
+    w, h = {
+        "mark": (348, 92),
+        "place": (1064, 177),
+        "question": (1250, 180),
+        "wall": (960, 190),
+        "end": (1920, 515),
+    }[section]
+    im = Image.new("RGBA", (w * S, h * S))
     d = ImageDraw.Draw(im)
-    if section < 0:
+    if section == "mark":
         ridge(d, 45, 46, 0.48)
         lettering(d, 102, 60, "ATLAS GL", "serif", 43, 3.8, WHITE)
-    elif section in (0, 4):
-        ridge(d, W // 2, 77, 1.05)
-        lettering(d, W // 2, 305, "ATLAS GL", "serif", 202, 15, WHITE, True)
-        if section == 0:
-            sub = (
-                "ОДИН МАРШРУТ    /    ТРИ МАСШТАБА"
-                if lang == "ru"
-                else "ONE ROUTE    /    THREE SCALES"
-            )
-            lettering(d, W // 2, 401, sub, "sans", 36, 6, GOLD, True)
-        else:
-            lettering(d, W // 2, 402, ASSET[8:], "mono", 44, 1, GOLD, True)
-    else:
-        code, title = COPY[lang][section - 1]
-        lettering(d, 3, 54, "0" + str(section), "mono", 41, 2, GOLD)
-        d.line([(91 * S, 40 * S), (173 * S, 40 * S)], fill=GOLD, width=S * 3)
-        lettering(d, 201, 52, code, "sans", 32, 3.5, GOLD)
-        lettering(d, 0, 162, title, "serif", 92 if len(title) < 25 else 79, 0, WHITE)
-    return np.array(im.resize((width, height), Image.Resampling.LANCZOS))
+    elif section == "place":
+        lettering(d, 4, 43, "ЮЖНЫЙ ТИРОЛЬ" if ru else "SOUTH TYROL", "sans", 32, 4, GOLD)
+        lettering(d, 0, 147, "Штерцинг" if ru else "Sterzing", "serif", 105, 0, WHITE)
+    elif section == "question":
+        lettering(
+            d,
+            3,
+            43,
+            "НА ПОДХОДЕ К ГОРОДУ" if ru else "ON THE APPROACH TO TOWN",
+            "sans",
+            31,
+            3.7,
+            GOLD,
+        )
+        lettering(
+            d,
+            0,
+            148,
+            "Зачем делать крюк в 2 км?" if ru else "Why take a 2 km detour?",
+            "serif",
+            94,
+            0,
+            WHITE,
+        )
+    elif section == "wall":
+        lettering(
+            d,
+            4,
+            44,
+            "ПРОВЕРКА МАРШРУТА    /    СДВИГ НА 6 м" if ru else "ROUTE CHECK    /    6 m OFFSET",
+            "sans",
+            32,
+            3.1,
+            CORAL,
+        )
+        lettering(
+            d,
+            0,
+            149,
+            "Путь упирается в башню" if ru else "The route hits the tower",
+            "serif",
+            78,
+            0,
+            WHITE,
+        )
+    elif section == "end":
+        ridge(d, W // 2, 60, 1.0)
+        lettering(d, 960, 270, "ATLAS GL", "serif", 183, 14, WHITE, True)
+        lettering(
+            d,
+            960,
+            358,
+            "Карты и 3D-сцены для документального кино"
+            if ru
+            else "Animated maps and 3D scenes for documentary films",
+            "serif",
+            58,
+            0,
+            WHITE,
+            True,
+        )
+        lettering(d, 960, 472, ASSET[8:], "mono", 41, 0.75, GOLD, True)
+    return np.array(im.resize((w, h), Image.Resampling.LANCZOS))
+
+
+@lru_cache(None)
+def elevation_plate(lang, idx):
+    # Both profiles use the same height and distance scales. The displayed
+    # numbers are rounded measurements and are not calculated from the pixels.
+    data, km = profiles()
+    ru = lang == "ru"
+    w, h = 690, 455
+    im = Image.new("RGBA", (w * S, h * S))
+    d = ImageDraw.Draw(im)
+    col = (WHITE, GOLD)[idx]
+    names = ("Напрямик", "По долине") if ru else ("Direct", "Valley road")
+    amount = f"{km[idx]:.1f}"
+    if ru:
+        amount = amount.replace(".", ",")
+    peak = f"{round(data[idx].max() / 100) * 100:,}".replace(",", " " if ru else ",")
+    if idx == 0:
+        lettering(d, 6, 43, "ВЫСШАЯ ТОЧКА ПУТИ" if ru else "HIGHEST POINT", "sans", 32, 3.6, WHITE)
+        d.line([(6 * S, 235 * S), (660 * S, 235 * S)], fill="#fcf1d67a", width=S)
+    pts = [
+        (int(S * (6 + 654 * x)), int(S * (235 - (z - 490) * 0.11)))
+        for x, z in zip(np.linspace(0, km[idx] / max(km), len(data[idx])), data[idx])
+    ]
+    d.polygon([(6 * S, 235 * S), *pts, (pts[-1][0], 235 * S)], fill=col + "21")
+    d.line(pts, fill=col, width=4 * S, joint="curve")
+    px, py = pts[int(data[idx].argmax())]
+    d.ellipse((px - S * 6, py - S * 6, px + S * 6, py + S * 6), fill=col)
+    y = 320 + idx * 78
+    lettering(d, 5, y, names[idx], "sans", 41, 0.3, col)
+    lettering(d, 232, y, amount + (" км" if ru else " km"), "sans", 37, 0.5, col)
+    for rise in (13, 22):
+        wave = [((425 + i) * S, (y - rise - 2.7 * np.sin(i * 0.249)) * S) for i in range(26)]
+        d.line(wave, fill=col, width=3 * S)
+    lettering(d, 458, y, peak + (" м" if ru else " m"), "sans", 47, 0.3, col)
+    return np.array(im.resize((w, h), Image.Resampling.LANCZOS))
 
 
 def paint(frame, asset, x, y, alpha):
@@ -118,16 +200,17 @@ def paint(frame, asset, x, y, alpha):
 
 
 @lru_cache(None)
-def shade(end):
+def shade(section):
     x, y = np.linspace(0, 1, W)[None, :], np.linspace(0, 1, H)[:, None]
-    if end:
-        v = 0.47 + 0.31 * np.exp(-((x - 0.5) ** 2 * 4 + (y - 0.5) ** 2 * 9)) + 0.16 * y**5
+    corner = 0.55 * np.exp(-(x**2) * 16 - y**2 * 27)
+    if section == 6:
+        v = 0.46 + 0.35 * np.exp(-((x - 0.5) ** 2 * 4 + (y - 0.5) ** 2 * 9)) + 0.16 * y**5
+    elif section == 2:
+        v = 0.87 / (1 + np.exp((x - 0.375) * 25)) / (1 + np.exp((0.485 - y) * 21)) + corner
+    elif section in (4, 5):
+        v = corner + 0.13 * (x - 0.5) ** 2
     else:
-        v = (
-            0.92 * y**3.3 * np.exp(-(x**2) * 2.35)
-            + 0.61 * np.exp(-(x**2) * 15 - y**2 * 26)
-            + 0.08 * ((x - 0.5) ** 2 + (y - 0.5) ** 2)
-        )
+        v = 0.94 * y**3.25 * np.exp(-(x**2) * 2.9) + corner
     return np.ascontiguousarray(np.repeat(v[:, :, None], 3, axis=2), dtype=np.float32)
 
 
@@ -145,47 +228,69 @@ def credits():
     return np.array(im.resize((W, 96), Image.Resampling.LANCZOS))
 
 
+def show_contact(frame, t, opacity):
+    a, b = project_test(t)
+    progress = smooth((t - 0.05) / 0.78)
+    layer = frame.copy()
+    # A rejected trial ends on the first triangle it meets, even as the lens moves.
+    for u in np.arange(0, progress, 0.067):
+        p, q = [tuple(np.rint(a + (b - a) * r).astype(int)) for r in (u, min(u + 0.048, progress))]
+        cv2.line(layer, p, q, (20, 26, 71), 12, cv2.LINE_AA)
+        cv2.line(layer, p, q, (103, 119, 255), 7, cv2.LINE_AA)
+    if progress > 0.98:
+        b = np.rint(b).astype(int)
+        cv2.circle(layer, b, 26, (29, 23, 54), -1, cv2.LINE_AA)
+        for side in (-1, 1):
+            delta = np.array([12, 12 * side])
+            cv2.line(layer, b - delta, b + delta, (113, 141, 255), 6, cv2.LINE_AA)
+    cv2.addWeighted(layer, opacity, frame, 1 - opacity, 0, dst=frame)
+
+
 def frame_art(frame, section, i, lang):
     _, start, stop, _ = CUTS[section]
     t = (i - start) / 30
     left = (stop - i) / 30
-    end = section in (0, 4)
-    if end:
-        alpha = smooth(t / 0.37) * smooth(left / 0.36)
-        if section == 4:
-            alpha = smooth(t / 0.23)
-    else:
-        alpha = smooth((t - 0.05) / 0.42) * smooth(((4.6 if section == 3 else 4.1) - t) / 0.45)
-    if section in (1, 2) and 0 < stop - i <= 7:
-        # A short optical push links the two geographic scales to street level.
-        a = smooth(1 - (stop - i) / 8)
-        f = cv2.getRotationMatrix2D((960, 540), 0, 1 + 0.145 * a)
-        frame = cv2.warpAffine(frame, f, (W, H))
-    opacity = shade(end) * (0.78 + 0.22 * alpha if end else 0.28 + 0.72 * alpha)
-    # Dark teal wash underneath the type, leaving the route and gate clear.
+    fade = smooth(t / 0.27) * smooth(left / 0.31)
+    strength = 0.75 + 0.25 * fade if section == 6 else 0.27 + 0.73 * fade
+    opacity = shade(section) * strength
     frame = cv2.convertScaleAbs(frame * (1 - opacity) + np.array([27, 21, 5], np.float32) * opacity)
-    if end:
-        paint(frame, plate(section, lang), 0, 291 + round(22 * (1 - smooth(t / 0.6))), alpha)
-        if section == 4:
-            paint(frame, credits(), 0, 948, 0.89 * alpha)
+    if section == 6:
+        paint(
+            frame, plate("end", lang), 0, 258 + round(21 * (1 - smooth(t / 0.55))), smooth(t / 0.35)
+        )
+        paint(frame, credits(), 0, 954, 0.95 * smooth(t / 0.35))
     else:
-        paint(frame, plate(-1, lang), 70, 40, 0.93)
-        if alpha > 0:
-            paint(frame, plate(section, lang), 95, 800 + round(35 * (1 - smooth(t / 0.55))), alpha)
-        # One unbroken progress ruler across the three chapters.
-        cv2.line(frame, (0, H - 2), (round(W * (i - 90) / 735), H - 2), (83, 186, 255), 4)
-    if i >= 882:
-        frame = cv2.convertScaleAbs(frame, alpha=smooth((899 - i) / 17))
+        paint(frame, plate("mark", lang), 70, 40, 0.95)
+    if section in (0, 1, 3):
+        key = {0: "place", 1: "question", 3: "wall"}[section]
+        a = fade if section != 1 else fade * smooth((3.65 - t) / 0.5)
+        paint(frame, plate(key, lang), 90, 810 + round(28 * (1 - smooth(t / 0.49))), a)
+        if section == 3:
+            show_contact(frame, t, fade)
+    if section == 2:
+        for idx in (0, 1):
+            panel = elevation_plate(lang, idx)
+            reveal = t - idx * 2.28
+            if reveal < 0:
+                continue
+            # Draw the sampled profile left to right, then hold for reading.
+            part = panel.copy()
+            part[59:238, round(680 * smooth(reveal / 1.28)) :, 3] = 0
+            paint(frame, part, 79, 536, fade * smooth(reveal / 0.4))
+    if i >= 884:
+        frame = cv2.convertScaleAbs(frame, alpha=smooth((899 - i) / 15))
     return frame
 
 
-def compose(lang, stills=False):
+def compose(lang, stills=False, music=None):
     cv2.setNumThreads(3)
     dest = OUT / f"Atlas-GL-{lang.upper()}.mp4"
+    if music and not music.is_file():
+        raise FileNotFoundError(music)
     if not stills:
         if dest.exists():
             raise FileExistsError(dest)
-        if not (OUT / "score.wav").exists():
+        if not music and not (OUT / "score.wav").exists():
             score(OUT / "score.wav")
         tmp = dest.with_suffix(".partial.mp4")
         args = [
@@ -205,9 +310,9 @@ def compose(lang, stills=False):
             "-i",
             "-",
             "-i",
-            str(OUT / "score.wav"),
+            str(music or OUT / "score.wav"),
             "-af",
-            "volume=-2.6dB",
+            "atrim=duration=30,apad=whole_dur=30" if music else "volume=-2.6dB",
             "-vf",
             "scale=out_color_matrix=bt709,format=yuv420p",
             "-c:v",
@@ -232,7 +337,7 @@ def compose(lang, stills=False):
             "+faststart",
             "-metadata",
             "title=Atlas GL | "
-            + ("Один маршрут, три масштаба" if lang == "ru" else "One route, three scales"),
+            + ("Зачем делать крюк в 2 км?" if lang == "ru" else "Why take a 2 km detour?"),
             "-metadata",
             "comment=" + CREDIT + " " + ASSET,
             str(tmp),
@@ -241,13 +346,13 @@ def compose(lang, stills=False):
     try:
         for section, (name, start, stop, offset) in enumerate(CUTS):
             print(lang, name, flush=True)
-            cap = cv2.VideoCapture(str(OUT / (name + "-master.mp4")))
+            cap = cv2.VideoCapture(str(OUT / (name + "-reel.mp4")))
             if not cap.isOpened():
-                raise RuntimeError("Render " + name + " with --name " + name + "-master first.")
+                raise RuntimeError("Render " + name + " with --name " + name + "-reel first.")
             if offset:
                 cap.set(cv2.CAP_PROP_POS_FRAMES, offset)
             for i in range(start, stop):
-                if stills and i not in (45, 166, 382, 601, 760, 860):
+                if stills and i not in STILLS:
                     continue
                 if stills:
                     cap.set(cv2.CAP_PROP_POS_FRAMES, i - start + offset)
@@ -274,5 +379,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("lang", choices=["ru", "en"])
     ap.add_argument("--stills", action="store_true")
+    ap.add_argument("--music", type=Path, help="Use a cleared 30-second stereo track")
     args = ap.parse_args()
-    compose(args.lang, args.stills)
+    compose(args.lang, args.stills, args.music)

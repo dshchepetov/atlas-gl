@@ -28,4 +28,4 @@ Bundled Latin and Cyrillic font subsets carry the SIL Open Font License 1.1. The
 
 ## Showreel
 
-All visuals in the release videos and the README previews come from the supplied examples. The music is synthesized by [score.py](examples/showreel/score.py). The trailers include the map and terrain credits above. The Python dependencies and FFmpeg are installed separately.
+All visuals in the release videos and the README previews come from the supplied examples. The v0.2.0 release videos use an edited excerpt of *Alpine Pass*, an instrumental generated with Google Flow Music. This recording is included in the mixed videos only and is outside the MIT code license. For a local rebuild, [score.py](examples/showreel/score.py) supplies an alternative synthesized cue. The trailers include the map and terrain credits above. The Python dependencies and FFmpeg are installed separately.

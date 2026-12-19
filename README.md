@@ -1,12 +1,16 @@
 # Atlas GL
 
-**Follow one route from a map of the Alps to a bridge in a miniature town.**
+**Why would a traveller take the longer road into town?**
 
 [![An amber route crosses a stone bridge, disappears beneath a gate and turns into the town square](docs/crossing.gif)](https://github.com/dshchepetov/atlas-gl/releases/latest)
 
 [**Download the source**](https://github.com/dshchepetov/atlas-gl/releases/latest/download/atlas-gl.zip) · [30s film in English](https://github.com/dshchepetov/atlas-gl/releases/latest/download/Atlas-GL-EN.mp4) · [Ролик на русском](https://github.com/dshchepetov/atlas-gl/releases/latest/download/Atlas-GL-RU.mp4) · [Руководство на русском](README.ru.md)
 
-Atlas GL is a Python and OpenGL renderer for animated maps, mountain routes and miniature landscapes. You direct the lens and time the route in a JSON file. Atlas renders a PNG or H.264 video on your GPU. All five example shots run offline after setup, including the town inspired by Sterzing (Vipiteno), South Tyrol.
+Atlas GL helps documentary filmmakers show how terrain and architecture shape a journey. In the film above, the valley route adds about two kilometres. Its highest point is almost 900 metres lower than the direct crossing. At the town gate, a six-metre alignment error sends the route into a tower.
+
+The renderer samples an elevation grid to compare the approaches. In a model town it checks the path against actual triangles and tests what the camera can see at three selected moments. The gate shot lets you follow the same animation from the bridge deck and from above. [See how the measurements and collision test work](docs/SCENES.md#why-the-road-bends).
+
+Direct the lens and time the route in a JSON file. Python and OpenGL render a PNG or H.264 video on your GPU. All seven examples run offline after setup, including the town inspired by Sterzing (Vipiteno), South Tyrol.
 
 | [Overview](examples/overview.json) | [Terrain](examples/terrain.json) | [Diorama](examples/diorama.json) |
 | --- | --- | --- |
@@ -43,7 +47,7 @@ python atlas.py demo diorama --draft --frame 7.8
 python atlas.py demo diorama
 ```
 
-Open **`output/diorama.mp4`**. The first run builds the meshes under `cache/village/`. Give it a little time. The ten-second shot has about 8.85 million triangles including the valley and trees. The full render works internally at 3840 × 2160 with three time samples before downsampling to 1080p. Use `--draft` for native resolution and a single exposure.
+Open **`output/diorama.mp4`**. The first run builds the meshes under `cache/village/`. Give it a little time. The ten-second shot has about 8.91 million triangles including the valley and trees. The full render works internally at 3840 × 2160 with three time samples before downsampling to 1080p. Use `--draft` for native resolution and a single exposure.
 
 ## Explore the other shots
 
@@ -52,6 +56,8 @@ The commands below assume the environment is active. In PowerShell you can keep 
 ```sh
 python atlas.py demo overview --draft
 python atlas.py demo terrain --frame 1.8 3.6 6.8
+python atlas.py demo approach --draft
+python atlas.py demo gate --frame 5.2 6.7 7.6
 python atlas.py demo flyover
 python atlas.py demo portrait --draft
 python atlas.py render examples/diorama.json --name crossing-v2
@@ -59,7 +65,7 @@ python atlas.py render examples/diorama.json --name crossing-v2
 
 * **Preview** several instants with `--frame` in seconds. Repeating a preview replaces its PNGs. For another MP4 take, choose a new `--name`.
 * **Change the shot** by copying a JSON file inside the checkout. Move camera keys or edit the route. See [the scene guide](docs/SCENES.md).
-* **Rebuild the trailer** with its original titles and synthesized score using [these six commands](docs/SCENES.md#rebuild-the-showreel).
+* **Rebuild the trailer** with the [showreel scripts](docs/SCENES.md#rebuild-the-showreel). Use the bundled synth cue or your own cleared soundtrack.
 * **Check the render** in its `.atlas.json` sidecar. It includes timings, input digests, frame count, graphics device, and spatial checks where requested.
 
 ## Compatibility and scope

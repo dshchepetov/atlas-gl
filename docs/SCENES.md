@@ -38,7 +38,7 @@ Run `python atlas.py fetch-vectors` once to download Natural Earth physical laye
 
 ## Diorama
 
-The [wide shot](../examples/diorama.json), [flyover](../examples/flyover.json) and [portrait shot](../examples/portrait.json) all use the [same site](../examples/village/site.json). Units are metres with **Z up**. Each camera key is `[seconds, eyeX, eyeY, eyeZ, targetX, targetY, targetZ]`. The renderer interpolates camera positions and aim points separately.
+The [bridge camera](../examples/gate.json), [wide shot](../examples/diorama.json), [flyover](../examples/flyover.json) and [portrait shot](../examples/portrait.json) all use the [same site](../examples/village/site.json). Units are metres with **Z up**. Each camera key is `[seconds, eyeX, eyeY, eyeZ, targetX, targetY, targetZ]`. The renderer interpolates camera positions and aim points separately.
 
 * **Build** the sample by running `python atlas.py build`. This regenerates files inside `cache/village/`. The normal demo command also builds missing assets on demand.
 * **Change the town** in [town.py](../examples/village/town.py). [stage.py](../examples/village/stage.py) defines the valley and main road. [layers.py](../examples/village/layers.py) generates stream and ground meshes. [fir.py](../examples/village/fir.py) distributes the forest. Move the road, arch and probe together.
@@ -47,20 +47,45 @@ The [wide shot](../examples/diorama.json), [flyover](../examples/flyover.json) a
 
 Use `rights: "demo"` for illustrative test scenes. A `verified` world also requires a registry file and matching asset hashes. After checking your sources, run `python atlas_gl/site_library.py --register path/to/manifest.json` to record a new site in `assets/atlas_sites/<site>/site.json`. The tool records the files you provide. Rights and accuracy remain your responsibility.
 
-## Rebuild the showreel
+## Why the road bends
 
-Use these names so the editor can locate the shots. The four renders can also serve as silent plates in your own edit.
+The last segment of the [regional map](../examples/overview.json) shares its waypoints with the [approach flight](../examples/approach.json). The shorter candidate runs straight between its endpoints. The other follows the bends of an illustrative valley road. [profile_data.py](../examples/showreel/profile_data.py) samples both on the same elevation grid, before multiplying the relief for the camera.
+
+| Sampled path | Approximate length | Highest sampled point |
+| --- | ---: | ---: |
+| Direct | 23.6 km | 1,900 m |
+| Valley | 25.8 km | 1,000 m |
+
+This is a comparison of two drawn alignments on a resampled DEM. Both heights are rounded to the nearest hundred metres. The studio town is a separate, stylised model in local coordinates.
+
+![The low camera approaches the same gate as the overhead camera](gate.jpg)
+
+At the bridge, [gate_test.py](../examples/showreel/gate_test.py) first verifies a clear centreline against the actual town mesh. It offsets a short test segment by six metres and uses the same triangle test as the renderer to locate the first obstruction. The coral overlay in the film stops at that point. The valid route continues below the arch. The two cameras use the same local time, so cutting back to the wider view preserves the position of the moving line.
+
+To inspect the numbers, run these commands after building the town.
 
 ```sh
-python atlas.py demo overview --name overview-master
-python atlas.py demo terrain --name terrain-master
-python atlas.py demo diorama --name diorama-master
-python atlas.py demo flyover --name flyover-master
+python examples/showreel/profile_data.py
+python examples/showreel/gate_test.py
+```
+
+## Rebuild the showreel
+
+Use the following stems. The five shots can also serve as silent plates.
+
+```sh
+python atlas.py demo overview --name overview-reel
+python atlas.py demo approach --name approach-reel
+python atlas.py demo gate --name gate-reel
+python atlas.py demo diorama --name diorama-reel
+python atlas.py demo flyover --name flyover-reel
 python examples/showreel/compose.py en
 python examples/showreel/compose.py ru
 ```
 
-[compose.py](../examples/showreel/compose.py) assembles 900 frames at 30 fps. It cuts from the town to Overview at 3 s, Terrain at 10 s, Diorama at 17.5 s, and back to the town at 27.5 s. Edit `COPY` for chapter captions and `CUTS` for frame ranges. Append `--stills` to preview the titles. [score.py](../examples/showreel/score.py) builds the 48 kHz stereo cue locally. If you change the score, regenerate it with `python examples/showreel/score.py`. Move any existing final reel aside before composing again.
+[compose.py](../examples/showreel/compose.py) assembles 900 frames at 30 fps. Edit `CUTS` for frame ranges. Use `--stills` to preview the graphics. The camera changes at 2, 7, 16.5, 19.77, 24.17 and 26.5 seconds.
+
+The published films use an edit of *Alpine Pass* made with Google Flow Music. For an offline build, [score.py](../examples/showreel/score.py) supplies an alternative synthesized cue. To supply your own 30-second stereo track, append `--music soundtrack.wav`. Move any existing final reel aside before composing again.
 
 ## Troubleshooting
 

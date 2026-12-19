@@ -15,7 +15,9 @@ digest = hashlib.sha256()
 for path in sorted(here.glob("*.py")) + [here / "valley.npz"]:
     digest.update(path.read_bytes())
 assets = [
-    out / (name + ext) for name in ["Meadow", "Town", "Stream", "Grove"] for ext in [".npz", ".png"]
+    out / (name + ext)
+    for name in ["Meadow", "Town", "Stream", "Grove", "Paving"]
+    for ext in [".npz", ".png"]
 ]
 if (
     "--force" not in sys.argv
@@ -28,9 +30,11 @@ marker.unlink(missing_ok=True)
 for part in ["stage", "layers", "town", "fir"]:
     print("Building", part, flush=True)
     subprocess.run([sys.executable, "-B", str(here / (part + ".py"))], check=True)
-# This segment enters the arch. Lower the ribbon just under the lintel.
+# Ease the road off the bridge deck. A hard height clamp makes a kink in a low shot.
 route = np.load(out / "route.npy", allow_pickle=False)[1460:1817].copy()
-gate = (route[:, 0] > 26) & (route[:, 0] < 46)
-route[gate, 2] = np.minimum(route[gate, 2], 9.35)
+gate = (route[:, 0] > 12) & (route[:, 0] < 52)
+# Match the smooth ramp in layers.paving, keeping the luminous line above it.
+t = np.clip((route[gate, 0] - 14) / 19.6, 0, 1)
+route[gate, 2] = 8.2 + 2.3 * t * t * (3 - 2 * t)
 np.save(out / "crossing.npy", route)
 marker.write_text(digest.hexdigest())

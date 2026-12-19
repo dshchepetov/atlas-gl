@@ -91,6 +91,11 @@ def ground():
 
 def baseground():
     H = np.load(here / "valley.npz", allow_pickle=False)["height"].astype("f4") / 32.0
+    # Grade the roadbed under the paving before sampling the walking path.
+    x, y = xs[None, :], ys[:, None]
+    plaza = sm(-85, -78, x) * sm(42, 34, x) * sm(-66, -60, y) * sm(-27, -33, y)
+    lane = sm(16, 11, abs(x + 57)) * sm(-68, -58, y) * sm(29, 21, y)
+    H = mix(H, 6.6, np.maximum(plaza, lane)).astype("f4")
     np.save(out / "H.npy", H)
     print(H.shape, H.min(), H.max())
     G = ground()

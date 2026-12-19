@@ -26,6 +26,13 @@
       "license": "MIT + terrain credits in CREDITS.md"
     },
     {
+      "kind": "deck",
+      "mesh": "cache/village/Paving.npz",
+      "texture": "cache/village/Paving.png",
+      "source": "examples/village/layers.py",
+      "license": "MIT"
+    },
+    {
       "kind": "trees",
       "mesh": "cache/village/Grove.npz",
       "texture": "cache/village/Grove.png",
