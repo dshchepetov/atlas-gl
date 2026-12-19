@@ -1,5 +1,9 @@
 {
   "site": "sterzing",
+  "aliases": ["Vipiteno","Sterzing","Штерцинг"],
+  "anchor": [11.437,46.892],
+  "anchor_source": "Illustrative approach in examples/overview.json",
+  "approach_m": [5,177],
   "era": "Sterzing",
   "rights": "demo",
   "units": "m",

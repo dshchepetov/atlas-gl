@@ -19,6 +19,8 @@ from scipy.interpolate import PchipInterpolator
 
 import __main__ as c
 
+cinema = {}
+
 
 def require(test, why):
     if not test:
@@ -74,6 +76,7 @@ def trace_surface(region, route, e, index):
 
 
 def configure(path, out):
+    global cinema
     global spec, region, source, files, lens, world, lease, cache, metrics
     spec = json.loads(path.read_text(encoding="utf-8-sig"))
     source = project_file(str(path))
@@ -111,6 +114,9 @@ def configure(path, out):
         )
     require(0 <= spec["snow_m"] <= 100000 and 0 < spec.get("relief", 0.1) <= 4, "relief/snow range")
     region = Region(spec)
+    opt = spec.get("cinema", {})
+    require(isinstance(opt, dict) and set(opt) <= {"flight"}, "only flights are supported on maps")
+    cinema = {}
     keys = np.array(spec["camera"], dtype=float)
     require(
         keys[0, 0] == 0
@@ -305,6 +311,14 @@ def configure(path, out):
     lease = tempfile.TemporaryDirectory(prefix="earth-", dir=repo / "cache")
     cache = Path(lease.name)
     metrics = region.make(spec, cache)
+    if "flight" in opt:
+        from direction import verify_flight
+
+        cinema["flight"] = verify_flight(spec, files)
+    if "spatial" in spec:
+        from survey import terrain
+
+        cinema["terrain"] = terrain(region, world, spec)
     metrics["routes"] = [
         trace_surface(region, points, spec["layers"][i], i) for i, points in world.items()
     ]
@@ -361,6 +375,7 @@ def receipt():
         scene=source.relative_to(repo).as_posix(),
         inputs=files,
         metrics=metrics,
+        **({"cinema": cinema} if cinema else {}),
         lang=spec["lang"],
         **({"spatial": proof} if "spatial" in spec else {}),
         focus=spec["focus"],

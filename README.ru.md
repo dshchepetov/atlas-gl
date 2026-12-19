@@ -4,13 +4,13 @@
 
 [![Золотая линия пересекает мост и проходит через ворота](docs/crossing.gif)](https://github.com/dshchepetov/atlas-gl/releases/latest)
 
-[**Скачать движок в ZIP**](https://github.com/dshchepetov/atlas-gl/releases/latest/download/atlas-gl.zip) · [Ролик на русском, 30 секунд](https://github.com/dshchepetov/atlas-gl/releases/latest/download/Atlas-GL-RU.mp4) · [English](README.md)
+[**Скачать движок в ZIP**](https://github.com/dshchepetov/atlas-gl/archive/refs/heads/main.zip) · [Ролик на русском, 30 секунд](https://github.com/dshchepetov/atlas-gl/releases/latest/download/Atlas-GL-RU.mp4) · [English](README.md)
 
 Atlas GL помогает авторам документальных фильмов объяснить, как местность влияет на ход событий. В ролике дорога по долине длиннее прямой примерно на два километра. Зато её высшая точка почти на 900 метров ниже. На мосту масштаб меняется. Стоит сдвинуть путь на шесть метров, и он упрётся в башню.
 
 Для сравнения двух подходов к Штерцингу движок берёт высоты из цифровой модели рельефа. В городке он проверяет пересечения пути со стенами, прохождение через заданный проём и видимость трёх выбранных точек с камеры. Переход от общего плана к виду с моста позволяет увидеть, как дорога проходит под башней.
 
-Камера, маршрут и время появления надписей задаются в JSON. В комплекте семь готовых сцен. Городок по мотивам Штерцинга в Южном Тироле собирается на компьютере из кода и карты высот. После установки зависимостей все примеры работают без интернета.
+Камера, маршрут и время появления надписей задаются в JSON. Команда `demo` запускает семь готовых сцен. Городок по мотивам Штерцинга в Южном Тироле собирается на компьютере из кода и карты высот. После установки зависимостей все примеры работают без интернета.
 
 | [Overview](examples/overview.json) | [Terrain](examples/terrain.json) | [Diorama](examples/diorama.json) |
 | --- | --- | --- |
@@ -45,6 +45,37 @@ py -3.13 -m venv .venv
 Для другого дубля укажите новое имя. Для остальных примеров замените `diorama` в команде `demo` на `overview`, `terrain`, `approach`, `gate`, `flyover` или `portrait`. Последний вариант использует отдельную вертикальную камеру 1080 × 1920.
 
 Релиз проверен на Windows x64, Python 3.13 и RTX 4090. Остальные конфигурации пока не проверялись. На macOS штатный OpenGL не поддерживает требуемую версию. В режиме `--draft` качество просчёта снижается, геометрия города остаётся полной.
+
+## Как увидеть, что изменилось на мосту
+
+Первая команда найдёт Штерцинг по итальянскому названию. Вторая соберёт примеры, третья покажет мост утром и вечером.
+
+```powershell
+.\.venv\Scripts\python.exe atlas.py find "Vipiteno"
+.\.venv\Scripts\python.exe examples/cinema/build.py
+.\.venv\Scripts\python.exe atlas.py render cache/cinema/states.json --draft
+```
+
+Откройте `output/states-draft.mp4`. На отметке 2,5 секунды на мосту появится стена. В файле `output/states-draft.atlas.json` поле `cinema.rays` покажет, что перекрыло обзор и на каком расстоянии.
+
+Чтобы пройти с карты Альп к воротам, соберите три отдельных плана и посмотрите их по порядку. Уклон и перепад высот ищите в `cinema.terrain` рядом с роликом о перевале. Последняя команда покажет колонну из 18 грузовиков.
+
+```powershell
+.\.venv\Scripts\python.exe atlas.py flight cache/cinema/wide.json cache/cinema/terrain.json cache/cinema/street.json --out output/trip
+.\.venv\Scripts\python.exe atlas.py render output/trip/wide.json --draft
+.\.venv\Scripts\python.exe atlas.py render output/trip/terrain.json --draft
+.\.venv\Scripts\python.exe atlas.py render output/trip/street.json --draft
+.\.venv\Scripts\python.exe atlas.py render cache/cinema/convoy.json --draft
+```
+
+Только для примера с ударом по кладке установите Physika в то же окружение.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install physika==0.2.1
+.\.venv\Scripts\python.exe atlas.py render cache/cinema/impact.json --draft
+```
+
+При повторной сборке укажите новую папку внутри `output/` для `flight` и новое имя через `--name` для каждого MP4. [Параметры сцен и примеры](docs/CINEMA.md) · [История изменений](CHANGELOG.md).
 
 ## Что входит в репозиторий
 

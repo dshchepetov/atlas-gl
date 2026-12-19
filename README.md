@@ -4,13 +4,13 @@
 
 [![An amber route crosses a stone bridge, disappears beneath a gate and turns into the town square](docs/crossing.gif)](https://github.com/dshchepetov/atlas-gl/releases/latest)
 
-[**Download the source**](https://github.com/dshchepetov/atlas-gl/releases/latest/download/atlas-gl.zip) · [30s film in English](https://github.com/dshchepetov/atlas-gl/releases/latest/download/Atlas-GL-EN.mp4) · [Ролик на русском](https://github.com/dshchepetov/atlas-gl/releases/latest/download/Atlas-GL-RU.mp4) · [Руководство на русском](README.ru.md)
+[**Download the source**](https://github.com/dshchepetov/atlas-gl/archive/refs/heads/main.zip) · [30s film in English](https://github.com/dshchepetov/atlas-gl/releases/latest/download/Atlas-GL-EN.mp4) · [Ролик на русском](https://github.com/dshchepetov/atlas-gl/releases/latest/download/Atlas-GL-RU.mp4) · [Руководство на русском](README.ru.md)
 
 Atlas GL helps documentary filmmakers show how terrain and architecture shape a journey. In the film above, the valley route adds about two kilometres. Its highest point is almost 900 metres lower than the direct crossing. At the town gate, a six-metre alignment error sends the route into a tower.
 
 The renderer samples an elevation grid to compare the approaches. In a model town it checks the path against actual triangles and tests what the camera can see at three selected moments. The gate shot lets you follow the same animation from the bridge deck and from above. [See how the measurements and collision test work](docs/SCENES.md#why-the-road-bends).
 
-Direct the lens and time the route in a JSON file. Python and OpenGL render a PNG or H.264 video on your GPU. All seven examples run offline after setup, including the town inspired by Sterzing (Vipiteno), South Tyrol.
+Direct the lens and time the route in a JSON file. Python and OpenGL render a PNG or H.264 video on your GPU. All seven built-in demos run offline after setup, including the town inspired by Sterzing (Vipiteno), South Tyrol.
 
 | [Overview](examples/overview.json) | [Terrain](examples/terrain.json) | [Diorama](examples/diorama.json) |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Direct the lens and time the route in a JSON file. Python and OpenGL render a PN
 
 You need 64-bit **Python 3.11+** (tested on 3.13), a working **OpenGL 4.5 core** graphics driver and a desktop session. For video, put **FFmpeg with libx264** on your PATH. PNG previews work without FFmpeg. The demo builds its own town with NumPy. No API key, Blender or game editor is needed.
 
-Unzip the [release](https://github.com/dshchepetov/atlas-gl/releases/latest) and open a terminal in the folder containing `atlas.py`. Alternatively, clone the repository.
+Unzip the [source ZIP](https://github.com/dshchepetov/atlas-gl/archive/refs/heads/main.zip) and open a terminal in the folder containing `atlas.py`. Alternatively, clone the repository.
 
 ```sh
 git clone https://github.com/dshchepetov/atlas-gl.git
@@ -67,6 +67,20 @@ python atlas.py render examples/diorama.json --name crossing-v2
 * **Change the shot** by copying a JSON file inside the checkout. Move camera keys or edit the route. See [the scene guide](docs/SCENES.md).
 * **Rebuild the trailer** with the [showreel scripts](docs/SCENES.md#rebuild-the-showreel). Use the bundled synth cue or your own cleared soundtrack.
 * **Check the render** in its `.atlas.json` sidecar. It includes timings, input digests, frame count, graphics device, and spatial checks where requested.
+
+## What changes when the bridge closes?
+
+Run the following in the same environment. The first command finds Sterzing by its Italian name. The next two build the examples and render the crossing before and after the barrier goes up.
+
+```sh
+python atlas.py find "Vipiteno"
+python examples/cinema/build.py
+python atlas.py render cache/cinema/states.json --draft
+```
+
+Open `output/states-draft.mp4`. At 2.5 seconds the wall blocks the view down the bridge. In `output/states-draft.atlas.json`, `cinema.rays` identifies the first obstruction.
+
+[Follow the approach from the Alps to the street](docs/CINEMA.md), measure the climb, send 18 lorries across the bridge or simulate a masonry impact. Only the impact needs Physika. See the [changelog](CHANGELOG.md).
 
 ## Compatibility and scope
 

@@ -172,7 +172,8 @@ class Region:
         coast = cv2.distanceTransform(land, cv2.DIST_L2, 5) - cv2.distanceTransform(
             1 - land, cv2.DIST_L2, 5
         )
-        coast = cv2.GaussianBlur(coast, (7, 7), 1.22) / factor
+        # A crop made entirely of land or water has no finite nearest boundary.
+        coast = cv2.GaussianBlur(np.clip(coast, -500 * factor, 500 * factor), (7, 7), 1.22) / factor
         self.detail_coast = coast
         self.detail_center = self.xy(origin)
         self.detail_factor = factor

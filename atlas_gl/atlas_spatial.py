@@ -43,7 +43,7 @@ def site_files(manifest):
     files = {}
     registry = project_file(manifest["registry"])
     files[manifest["registry"]] = hashlib.sha256(registry.read_bytes()).hexdigest()
-    for obj in manifest["objects"]:
+    for obj in manifest["objects"] + manifest.get("variants", []):
         for field in ("mesh", "texture"):
             ref = obj[field]
             with project_file(ref).open("rb") as f:
@@ -77,6 +77,18 @@ def check_world(m, spec, demo):
         )
         roles.add(obj["kind"])
     need({"structure", "terrain"} <= roles, "diorama needs real structures on land")
+    names = set()
+    for part in m.get("variants", []):
+        key = part.get("part")
+        need(
+            isinstance(key, str)
+            and key
+            and key not in names
+            and part.get("kind") in ("terrain", "structure", "deck", "trees")
+            and all(part.get(k) for k in ("mesh", "texture", "source", "license")),
+            "provide a unique named, sourced variant mesh",
+        )
+        names.add(key)
     if not demo:
         need(
             spec["world"] == "assets/atlas_sites/" + m["site"] + "/site.json",

@@ -1,6 +1,7 @@
 """Close-range, metre-scale Atlas GL pass. Static site geometry is shared across lenses."""
 
 import json
+import sys
 
 import glkit as gl
 import lettering as art
@@ -26,6 +27,7 @@ def include(name):
 
 
 def configure(path, out):
+    global stage, cinema
     global spec, files, manifest, lens, source, route, path3, canvas, sun, metrics, demo
     files = {}
     source = include(path)
@@ -53,7 +55,7 @@ def configure(path, out):
     check_world(manifest, spec, demo)
     if not demo:
         include(manifest["registry"])
-    for obj in manifest["objects"]:
+    for obj in manifest["objects"] + manifest.get("variants", []):
         for key in ("mesh", "texture"):
             include(obj[key])
     keys = np.asarray(spec["camera"], float)
@@ -123,6 +125,21 @@ def configure(path, out):
     if spec["spatial"]["reason"] in ("grade", "detour"):
         need(path3 is not None, "missing spatial path")
     metrics = {}
+    from direction import verify_flight
+    from staging import Stage
+
+    opt = spec.get("cinema", {})
+    need(
+        isinstance(opt, dict)
+        and set(opt) <= {"revision", "flight", "group", "epochs", "rays", "impact"},
+        "unknown cinema option",
+    )
+    revision = files[project_file(spec["world"]).relative_to(repo).as_posix()]
+    need(opt.get("revision", revision) == revision, "site changed since binding")
+    cinema = {"revision": revision}
+    if "flight" in opt:
+        cinema["flight"] = verify_flight(spec, files)
+    stage = Stage(sys.modules[__name__], cinema)
     return None, canvas, fps, round(fps * dt), 0.0, spec["clouds"], sun
 
 
@@ -200,6 +217,7 @@ def motion(t):
 
 
 def init():
+    global animate
     global objs, solid, shadow, light, mirror, top, prog, post, trail, vao, buffer, support, proof
     support = np.full(len(path3), np.inf) if path3 is not None else None
     objs = [
@@ -256,6 +274,9 @@ def init():
             obj.draw()
         bind(i + 1, target.depth)
     art.init_art()
+    import batch
+
+    animate = batch.prepare(sys.modules[__name__], stage)
     points = spec["probe"]["points"]
     proof = observe(spec, motion, draw, points, path3)
     proof.update(
@@ -266,11 +287,18 @@ def init():
     )
     if path3 is not None:
         proof["max_gap_m"] = float(support.max())
+        from survey import profile
+
+        ground = path3.copy()
+        ground[:, 2] -= support
+        cinema["profile"] = profile(ground)
 
 
 def draw(t):
     """Reflect the landscape, draw opaque geometry, then depth-test the ribbon."""
     motion(t)
+    if animate:
+        animate(t)
     g.glDisable(g.GL_BLEND)
     g.glEnable(g.GL_DEPTH_TEST)
     g.glUseProgram(prog)
@@ -298,7 +326,7 @@ def draw(t):
         if obj.kind != "mover" or route["in"] <= t < route["out"]:
             obj.draw(prog, t)
     g.glClearColor(0, 0, 0, 0)
-    if route and route["in"] <= t < route["out"]:
+    if route and not stage.group and route["in"] <= t < route["out"]:
         g.glEnable(g.GL_BLEND)
         g.glBlendFunc(g.GL_SRC_ALPHA, g.GL_ONE_MINUS_SRC_ALPHA)
         g.glDepthMask(False)
@@ -368,4 +396,4 @@ text_bounds = sequence.text_bounds
 def receipt():
     sequence.spec, sequence.source, sequence.files, sequence.metrics = spec, source, files, metrics
     sequence.proof = proof
-    return sequence.receipt()
+    return dict(sequence.receipt(), cinema=cinema)

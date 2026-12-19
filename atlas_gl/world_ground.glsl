@@ -7,13 +7,16 @@ uniform vec2 size;
 layout(location=0) in vec3 position;
 layout(location=1) in vec2 st;
 layout(location=2) in vec3 n;
+layout(location=3) in mat4 instance;
+uniform float batch;
 out vec3 world,N;
 out vec2 uv;
 void main(){
-    world=(model*vec4(position,1.)).xyz;
+    mat4 pose=batch>.5?instance:model;
+    world=(pose*vec4(position,1.)).xyz;
     gl_Position=vp*vec4(world,1.);
     gl_ClipDistance[0]=mirror>.5?world.z+.03:1.;
-    N=mat3(model)*n;uv=st;
+    N=mat3(pose)*n;uv=st;
 }
 #else
 layout(binding=0) uniform sampler2D albedo;

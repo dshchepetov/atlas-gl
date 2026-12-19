@@ -65,6 +65,15 @@ def main():
         "fetch-vectors", help="Download Natural Earth layers for custom online regions"
     )
     commands.add_parser("build", help="Force a rebuild of the example town")
+    search = commands.add_parser("find", help="Find a registered site or the demo town")
+    search.add_argument("query")
+    search.add_argument("--year", type=int)
+    for action, count in (("flight", 3), ("bind", 1)):
+        p = commands.add_parser(
+            action, help="Compile three camera shots" if count == 3 else "Bind a site revision"
+        )
+        p.add_argument("scenes", type=Path, nargs=count)
+        p.add_argument("--out", type=Path, required=True, help="New directory inside output/")
     for cmd in ("demo", "render"):
         p = commands.add_parser(
             cmd, help="Render a bundled example" if cmd == "demo" else "Render a local JSON scene"
@@ -85,6 +94,24 @@ def main():
     village = py + [str(ROOT / "examples/village/build.py")]
     if args.command == "build":
         return subprocess.call(village + ["--force"])
+    if args.command in ("find", "bind", "flight"):
+        sys.path.insert(0, str(ENGINE))
+        import direction
+
+        if args.command == "find":
+            print(
+                json.dumps(
+                    list(direction.find(args.query, args.year)), indent=2, ensure_ascii=False
+                )
+            )
+            return
+        if (
+            args.command == "flight"
+            and direction.read(args.scenes[-1].resolve()).get("world")
+            == "examples/village/site.json"
+        ):
+            subprocess.run(village, check=True)
+        return direction.compile_scenes(args.scenes, args.out)
     scene = (
         ROOT / "examples" / (args.example + ".json")
         if args.command == "demo"
