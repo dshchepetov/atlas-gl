@@ -3,3 +3,7 @@
 *.jpg binary
 *.gif binary
 *.woff2 binary
+*.glb binary
+*.mp4 binary
+*.png binary
+atlas_gl/cast/authoring/LICENSE.txt -text

@@ -1,0 +1,859 @@
+{
+  "channel": "home",
+  "fps": 60,
+  "performances": {
+    "giver": {
+      "character": "dan",
+      "seconds": 5.6,
+      "origin": 82,
+      "tracks": {
+        "right": "rest",
+        "left": "relax",
+        "face": [
+          [
+            0,
+            "neutral"
+          ],
+          [
+            0.91,
+            "thinking"
+          ],
+          [
+            1.65,
+            "curious"
+          ],
+          [
+            2.62,
+            "smile"
+          ],
+          [
+            3.6,
+            "startled"
+          ],
+          [
+            4.52,
+            "embarrassed"
+          ],
+          [
+            5.46,
+            "smirk"
+          ]
+        ],
+        "head": [
+          [
+            0,
+            "right"
+          ],
+          [
+            0.75,
+            [
+              12,
+              13,
+              3
+            ]
+          ],
+          [
+            1.68,
+            [
+              16,
+              8,
+              -2
+            ]
+          ],
+          [
+            2.43,
+            "right"
+          ],
+          [
+            3.53,
+            "recoil"
+          ],
+          [
+            4.1,
+            [
+              18,
+              4,
+              0
+            ]
+          ],
+          [
+            5.3,
+            [
+              14,
+              1,
+              -7
+            ]
+          ]
+        ],
+        "body": [
+          [
+            0,
+            "casual"
+          ],
+          [
+            1.28,
+            "easy"
+          ],
+          [
+            2.35,
+            [
+              21,
+              5,
+              2,
+              0
+            ]
+          ],
+          [
+            3.3,
+            [
+              21,
+              5,
+              2,
+              0
+            ]
+          ],
+          [
+            3.76,
+            "easy"
+          ],
+          [
+            5.39,
+            "casual"
+          ]
+        ]
+      },
+      "moves": [
+        [
+          0.24,
+          "blink",
+          0.17
+        ],
+        [
+          1.72,
+          "nod",
+          0.44
+        ],
+        [
+          3.3,
+          "startle",
+          0.45,
+          0.56
+        ],
+        [
+          4.62,
+          "blink",
+          0.19
+        ]
+      ]
+    },
+    "receiver": {
+      "character": "maya",
+      "seconds": 5.6,
+      "origin": 998,
+      "tracks": {
+        "left": "rest",
+        "right": "relax",
+        "face": [
+          [
+            0,
+            "curious"
+          ],
+          [
+            0.8,
+            "smirk"
+          ],
+          [
+            1.89,
+            "grin"
+          ],
+          [
+            2.67,
+            "smile"
+          ],
+          [
+            3.5,
+            "delighted"
+          ],
+          [
+            4.12,
+            "grin"
+          ],
+          [
+            5.4,
+            "smirk"
+          ]
+        ],
+        "head": [
+          [
+            0,
+            "left"
+          ],
+          [
+            1.15,
+            [
+              -13,
+              11,
+              -4
+            ]
+          ],
+          [
+            2.51,
+            [
+              -13,
+              6,
+              3
+            ]
+          ],
+          [
+            3.45,
+            "left"
+          ],
+          [
+            4.5,
+            [
+              -13,
+              14,
+              2
+            ]
+          ],
+          [
+            5.35,
+            [
+              -17,
+              2,
+              7
+            ]
+          ]
+        ],
+        "body": [
+          [
+            0,
+            "easy"
+          ],
+          [
+            1.95,
+            [
+              -30,
+              8,
+              -2,
+              0
+            ]
+          ],
+          [
+            3.05,
+            [
+              -30,
+              8,
+              -2,
+              0
+            ]
+          ],
+          [
+            4.28,
+            "easy"
+          ],
+          [
+            5.54,
+            "casual"
+          ]
+        ]
+      },
+      "moves": [
+        [
+          0.49,
+          "no",
+          0.61,
+          0.46
+        ],
+        [
+          1.45,
+          "blink",
+          0.2
+        ],
+        [
+          3.18,
+          "bounce",
+          0.47,
+          0.65
+        ],
+        [
+          4.85,
+          "wink_l",
+          0.42
+        ]
+      ]
+    },
+    "sleepy": {
+      "character": "dan",
+      "seconds": 4.4,
+      "origin": -206,
+      "tracks": {
+        "head": [
+          [
+            0,
+            "right"
+          ],
+          [
+            1.1,
+            [
+              18,
+              7,
+              5
+            ]
+          ],
+          [
+            2,
+            "right"
+          ],
+          [
+            3.68,
+            "front"
+          ]
+        ],
+        "face": [
+          [
+            0,
+            "neutral"
+          ],
+          [
+            1.23,
+            "startled"
+          ],
+          [
+            1.95,
+            "confused"
+          ],
+          [
+            3.46,
+            "smile"
+          ]
+        ],
+        "left": "rest",
+        "right": "rest"
+      },
+      "moves": [
+        [
+          1.18,
+          "flinch",
+          0.36,
+          0.51
+        ],
+        [
+          2.13,
+          "double_blink",
+          0.47
+        ],
+        [
+          3.37,
+          "nod",
+          0.47
+        ]
+      ]
+    },
+    "host": {
+      "character": "sam",
+      "seconds": 4.4,
+      "origin": 540,
+      "tracks": {
+        "head": [
+          [
+            0,
+            "front"
+          ],
+          [
+            0.67,
+            "left"
+          ],
+          [
+            1.44,
+            "left"
+          ],
+          [
+            2.2,
+            "right"
+          ],
+          [
+            2.96,
+            "right"
+          ],
+          [
+            3.75,
+            "front"
+          ]
+        ],
+        "face": [
+          [
+            0,
+            "smirk"
+          ],
+          [
+            0.83,
+            "curious"
+          ],
+          [
+            1.35,
+            "grin"
+          ],
+          [
+            2.21,
+            "curious"
+          ],
+          [
+            3.2,
+            "delighted"
+          ],
+          [
+            3.9,
+            "grin"
+          ]
+        ],
+        "left": "rest",
+        "right": "rest"
+      },
+      "moves": [
+        [
+          0.31,
+          "blink",
+          0.16
+        ],
+        [
+          1.85,
+          "blink",
+          0.17
+        ],
+        [
+          3.61,
+          "yes",
+          0.72,
+          0.65
+        ]
+      ]
+    },
+    "spark": {
+      "character": "maya",
+      "seconds": 4.4,
+      "origin": 1286,
+      "tracks": {
+        "head": [
+          [
+            0,
+            "left"
+          ],
+          [
+            1.27,
+            [
+              -18,
+              1,
+              6
+            ]
+          ],
+          [
+            2.83,
+            "left"
+          ],
+          [
+            3.74,
+            "front"
+          ]
+        ],
+        "face": [
+          [
+            0,
+            "smile"
+          ],
+          [
+            1.26,
+            "curious"
+          ],
+          [
+            2.17,
+            "smirk"
+          ],
+          [
+            2.92,
+            "delighted"
+          ],
+          [
+            3.95,
+            "grin"
+          ]
+        ],
+        "left": "rest",
+        "right": "rest"
+      },
+      "moves": [
+        [
+          1.51,
+          "blink",
+          0.18
+        ],
+        [
+          3.19,
+          "jump",
+          0.91,
+          0.8
+        ]
+      ]
+    }
+  },
+  "ensembles": {
+    "pass": {
+      "members": [
+        "giver",
+        "receiver"
+      ],
+      "looks": [
+        {
+          "from": "giver",
+          "to": "@item",
+          "times": [
+            0,
+            0.35,
+            1.66,
+            1.93
+          ]
+        },
+        {
+          "from": "giver",
+          "to": "receiver",
+          "times": [
+            1.93,
+            2.14,
+            5.21,
+            5.6
+          ]
+        },
+        {
+          "from": "receiver",
+          "to": "giver",
+          "times": [
+            0,
+            0.23,
+            0.7,
+            0.88
+          ]
+        },
+        {
+          "from": "receiver",
+          "to": "@item",
+          "times": [
+            0.88,
+            1.1,
+            3.04,
+            3.32
+          ]
+        },
+        {
+          "from": "receiver",
+          "to": "giver",
+          "times": [
+            3.32,
+            3.46,
+            3.75,
+            4.01
+          ]
+        },
+        {
+          "from": "receiver",
+          "to": "@item",
+          "times": [
+            4.01,
+            4.19,
+            4.56,
+            4.71
+          ]
+        },
+        {
+          "from": "receiver",
+          "to": "giver",
+          "times": [
+            4.71,
+            4.83,
+            5.38,
+            5.6
+          ]
+        }
+      ],
+      "exchange": {
+        "owners": {
+          "right": "giver",
+          "left": "receiver"
+        },
+        "object": {
+          "size": [
+            104,
+            324,
+            104
+          ],
+          "corner": 52,
+          "color": "257B86",
+          "style": "flask"
+        },
+        "table": 1398,
+        "path": [
+          [
+            0,
+            467,
+            0,
+            421,
+            0
+          ],
+          [
+            1.01,
+            467,
+            0,
+            421,
+            0
+          ],
+          [
+            1.74,
+            497,
+            190,
+            424,
+            -6
+          ],
+          [
+            2.37,
+            540,
+            150,
+            426,
+            0
+          ],
+          [
+            3.22,
+            540,
+            150,
+            426,
+            0
+          ],
+          [
+            3.87,
+            583,
+            161,
+            424,
+            7
+          ],
+          [
+            4.6,
+            618,
+            0,
+            422,
+            0
+          ]
+        ],
+        "grips": [
+          [
+            "right",
+            0.12,
+            0.94,
+            3.04,
+            4.26,
+            79
+          ],
+          [
+            "left",
+            1.82,
+            2.67,
+            4.68,
+            5.48,
+            -62
+          ]
+        ]
+      }
+    },
+    "relay": {
+      "members": [
+        "sleepy",
+        "host",
+        "spark"
+      ],
+      "touch": [
+        {
+          "right": "sleepy",
+          "left": "host",
+          "point": [
+            167,
+            944,
+            350
+          ],
+          "times": [
+            0.32,
+            1.14,
+            1.47,
+            2.21
+          ]
+        },
+        {
+          "kind": "high_five",
+          "right": "host",
+          "left": "spark",
+          "point": [
+            913,
+            768,
+            309
+          ],
+          "times": [
+            1.87,
+            2.68,
+            2.87,
+            3.73
+          ]
+        }
+      ],
+      "looks": [
+        {
+          "from": "sleepy",
+          "to": "host",
+          "times": [
+            0,
+            0.21,
+            3.19,
+            3.52
+          ]
+        },
+        {
+          "from": "host",
+          "to": "sleepy",
+          "times": [
+            0.14,
+            0.43,
+            1.42,
+            1.71
+          ]
+        },
+        {
+          "from": "host",
+          "to": "spark",
+          "times": [
+            1.71,
+            1.92,
+            3.11,
+            3.52
+          ]
+        },
+        {
+          "from": "spark",
+          "to": "host",
+          "times": [
+            0,
+            0.24,
+            3.01,
+            3.33
+          ]
+        }
+      ]
+    }
+  },
+  "shots": [
+    {
+      "id": "Pass",
+      "scene": "cast",
+      "ensemble": "pass",
+      "frames": 336,
+      "camera": [
+        [
+          0,
+          [
+            540,
+            941,
+            0.74
+          ]
+        ],
+        [
+          1.69,
+          [
+            540,
+            926,
+            0.75
+          ]
+        ],
+        [
+          2.61,
+          [
+            540,
+            947,
+            0.81
+          ]
+        ],
+        [
+          3.06,
+          [
+            540,
+            947,
+            0.81
+          ]
+        ],
+        [
+          3.76,
+          [
+            540,
+            912,
+            0.74
+          ]
+        ],
+        [
+          5.55,
+          [
+            540,
+            900,
+            0.74
+          ]
+        ]
+      ],
+      "cue": "@silent Dan offers Maya the thermos.",
+      "source": "Original character sheet and prop",
+      "check": "Both hold one bottle before Dan releases it."
+    },
+    {
+      "id": "Relay",
+      "scene": "cast",
+      "ensemble": "relay",
+      "frames": 264,
+      "camera": [
+        [
+          0,
+          [
+            167,
+            940,
+            0.85
+          ]
+        ],
+        [
+          1.46,
+          [
+            167,
+            940,
+            0.85
+          ]
+        ],
+        [
+          2.48,
+          [
+            913,
+            940,
+            0.85
+          ]
+        ],
+        [
+          2.97,
+          [
+            913,
+            940,
+            0.85
+          ]
+        ],
+        [
+          3.86,
+          [
+            540,
+            1270,
+            0.48
+          ]
+        ]
+      ],
+      "cue": "@silent Sam passes a signal along the line.",
+      "source": "Original ensemble blocking",
+      "check": "The two pairs touch in succession before all three react."
+    }
+  ]
+}

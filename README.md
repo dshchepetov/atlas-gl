@@ -1,5 +1,22 @@
 # Atlas GL
 
+**One cat blinks. The other gives him a look. The human has no idea why.**
+
+[![Two cats and a shrugging man in a teal sweater and a cap](docs/cast.png)](docs/Cast.mp4)
+
+[Watch the two-second demo](docs/Cast.mp4) · [Change a character](atlas_gl/cast/README.md) · [Get the source ZIP](https://github.com/dshchepetov/atlas-gl/archive/refs/heads/main.zip) · [По-русски](README.ru.md)
+
+Atlas GL now renders animated characters as well as terrain, streets and maps. Try the two skinned GLBs, 42 actions and a JSON wardrobe. With the dependencies below installed, run the following in a fresh checkout.
+
+```sh
+python atlas.py cast --still output/friends.png --time 0.87
+python atlas.py cast --export output/wardrobe
+```
+
+The two cats share one rig. [Edit their profiles](atlas_gl/cast/duet.json) to change ears, build, coat and eyes. The hat is an example of adding geometry to an animated joint. For a second example with shared prop timing and a scientific illustration, see the [portrait stage](docs/PERFORMERS.md).
+
+## Maps and terrain
+
 **Why would a traveller take the longer road into town?**
 
 [![An amber route crosses a stone bridge, disappears beneath a gate and turns into the town square](docs/crossing.gif)](https://github.com/dshchepetov/atlas-gl/releases/latest)

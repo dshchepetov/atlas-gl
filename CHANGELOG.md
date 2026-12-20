@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Build and export Cat and Human profiles. Play 42 actions, pose an ensemble, change proportions and attach new wardrobe layers. [Try the cast](atlas_gl/cast/README.md).
+- Add the character authoring library, a second portrait stage, shared props and mechanism examples. [Open the guide](docs/PERFORMERS.md).
+- Densely sample sea routes near headlands and distinguish a short river crossing from a road across a bay.
+
 - Find a location by name, alias or year and pin its site manifest with `atlas.py bind`.
 - Compile an overview, a terrain shot and a street approach with a shared destination and matched camera bearings.
 - Report route grades and elevation changes. Trace a line of sight to the first obstacle in a model.

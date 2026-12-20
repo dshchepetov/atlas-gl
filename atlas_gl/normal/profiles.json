@@ -1,0 +1,133 @@
+{
+  "sam": {
+    "reference": "sam",
+    "arms": [
+      278,
+      256
+    ],
+    "legs": [
+      423,
+      419
+    ],
+    "shoulder": 155,
+    "neck": 338,
+    "stance_width": 140,
+    "taper": 0.94,
+    "hip": 109,
+    "build": 1,
+    "head": [
+      1,
+      1,
+      1
+    ],
+    "skin": "FFCAA1",
+    "cheeks": "F6B086",
+    "hair": "quiff",
+    "brows": "482520",
+    "iris": "512A20",
+    "lids": 1,
+    "lash": 0,
+    "beard": false,
+    "contour": "oval",
+    "eye_width": 56,
+    "eye_y": -7,
+    "iris_size": 1.07,
+    "smile_width": 84,
+    "nose_y": 53,
+    "nose": 1.09,
+    "top": "tee",
+    "fabric": "548581",
+    "rib": "335956",
+    "pants": "494043",
+    "footwear": "sneakers",
+    "breath": 1,
+    "energy": 1
+  },
+  "dan": {
+    "extends": "sam",
+    "reference": "dan",
+    "arms": [
+      296,
+      275
+    ],
+    "legs": [
+      459,
+      455
+    ],
+    "shoulder": 168,
+    "neck": 369,
+    "stance_width": 152,
+    "taper": 1,
+    "hip": 111,
+    "build": 1.07,
+    "head": [
+      0.98,
+      1.04,
+      1
+    ],
+    "skin": "F5C29B",
+    "cheeks": "EAA780",
+    "hair": "tousled",
+    "brows": "39201C",
+    "iris": "392221",
+    "lids": 0.58,
+    "contour": "long",
+    "eye_width": 54,
+    "eye_y": 10,
+    "iris_size": 1,
+    "smile_width": 73,
+    "nose_y": 66,
+    "nose": 1,
+    "beard": true,
+    "top": "hoodie",
+    "fabric": "A59890",
+    "rib": "796863",
+    "pants": "373D54",
+    "footwear": "socks",
+    "breath": 0.82,
+    "energy": 0.86
+  },
+  "maya": {
+    "extends": "sam",
+    "reference": "maya",
+    "arms": [
+      266,
+      248
+    ],
+    "legs": [
+      407,
+      395
+    ],
+    "shoulder": 143,
+    "neck": 321,
+    "stance_width": 125,
+    "taper": 0.73,
+    "hip": 102,
+    "build": 0.9,
+    "head": [
+      0.96,
+      0.955,
+      0.98
+    ],
+    "skin": "FFCFAB",
+    "cheeks": "F4AE88",
+    "hair": "bun",
+    "brows": "6B3223",
+    "iris": "783919",
+    "lash": 1,
+    "contour": "heart",
+    "eye_width": 63,
+    "eye_y": 2,
+    "iris_size": 1.12,
+    "smile_width": 95,
+    "nose_y": 57,
+    "nose": 0.68,
+    "top": "cardigan",
+    "fabric": "D89137",
+    "rib": "A85523",
+    "pants": "293043",
+    "footwear": "flats",
+    "breath": 1.08,
+    "energy": 1.1
+  }
+}

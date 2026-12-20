@@ -1,0 +1,18 @@
+#version 450 core
+layout(local_size_x=128) in;
+layout(std430,binding=3) readonly buffer Mesh { float data[]; };
+layout(std430,binding=4) writeonly buffer Skin { vec4 shape[]; };
+layout(std430,binding=7) readonly buffer Growth { vec4 guide[]; };
+struct Frame { vec4 normal; vec4 growth; };
+layout(std430,binding=9) writeonly buffer Pose { Frame basis[]; };
+uniform mat4 joints[64];
+void main(){
+    int i=int(gl_GlobalInvocationID.x);
+    if(i>=guide.length() || guide[i].w==0.) return;
+    int a=i*18;
+    mat4 transform=mat4(0.);
+    for(int k=0;k<4;k++) transform+=data[a+10+k]*joints[int(data[a+6+k])];
+    shape[i]=transform*vec4(data[a],data[a+1],data[a+2],1.);
+    vec3 normal=mat3(transform)*vec3(data[a+3],data[a+4],data[a+5]);
+    basis[i]=Frame(vec4(normalize(normal),0.),vec4(mat3(transform)*guide[i].xyz,0.));
+}

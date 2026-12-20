@@ -2,6 +2,10 @@
 
 The [MIT license](LICENSE) covers the original Atlas GL source, shaders, procedural town scripts, example scene descriptions and score code by [dshchepetov](https://github.com/dshchepetov). The following inputs keep their own terms. Retain the applicable notices when sharing a fork or reusing the demos.
 
+## Characters
+
+The original Atlas GL human, costume, cat sculpt, rig additions, pose data, shaders and example scenes are included under the repository MIT license. The cat uses the [Vuena free sample at revision 5193189](https://github.com/Vuena/free-low-poly-animals-cc0/tree/5193189ee05866edf554a73e01536f533e65d24b). The original sample GLB and its adapted motion source retain the [CC0 dedication](atlas_gl/cast/authoring/LICENSE.txt) and [full text](atlas_gl/cast/VUENA-CC0.txt). Only the freely released cat is used here. The separately sold collection is excluded. No voice, soundtrack or programme footage is bundled. The preview is a silent render of the included scene.
+
 ## Alps, Brenner and valley
 
 The example grids are derived from [Mapzen Terrarium tiles on AWS](https://registry.opendata.aws/terrain-tiles/). See [Tilezen’s provider list and attribution guide](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). The regional examples resample those tiles and round heights to metres. The village uses a compressed and sculpted valley. The river, town plan, architecture, bridge, trees and path are illustrative. No precise road alignment, historical date or surveyed town plan is implied.

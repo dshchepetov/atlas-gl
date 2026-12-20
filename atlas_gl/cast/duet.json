@@ -1,0 +1,30 @@
+{
+  "profiles": {
+    "pepper": {
+      "base": "Cat",
+      "colors": {"Coat": "#797184", "Cheeks": "#8f8696", "Honey": "#ffda79"}
+    },
+    "maple": {
+      "extends": "pepper",
+      "shape": {"body_width": 0.88, "ears": 1.18, "head_width": 0.97},
+      "colors": {"Coat": "#cf6d32", "Cheeks": "#e68e47", "Honey": "#bef4c8", "Mauve":"#a44d2a"}
+    },
+    "reader": {
+      "base": "Human",
+      "colors": {"Vest": "#277576", "Knit": "#134953", "Thread": "#d99853", "Pants": "#654338", "Check": "#ffedc7", "Cuff": "#ffedc7"},
+      "layers": [
+        {"name":"Felt","bone":"Head","color":"#243652","center":[0,0,-0.01],
+          "rings":[[1.245,0.216,0.211],[1.266,0.229,0.224],[1.337,0.204,0.198],[1.381,0.161,0.154],[1.417,0.117,0.120],[1.433,0.065,0.07],[1.441,0.001,0.001],[1.421,0.001,0.001],[1.364,0.15,0.142],[1.245,0.205,0.20]]},
+        {"name":"CuffBand","bone":"Head","color":"#bf5033","center":[0,0,-0.01],
+          "rings":[[1.239,0.231,0.223],[1.244,0.242,0.237],[1.305,0.232,0.224],[1.31,0.209,0.208],[1.245,0.202,0.195]]}
+      ]
+    }
+  },
+  "actors": [
+    {"profile":"pepper","action":"slow_blink","x":-0.695,"yaw":20,"size":1.30,"offset":0.2},
+    {"profile":"reader","action":"shrug","x":0.04,"z":-0.2,"yaw":-11},
+    {"profile":"maple","action":"side_eye","x":0.695,"yaw":-28,"size":1.30,"offset":0.36}
+  ],
+  "duration":2,
+  "height":1.76
+}

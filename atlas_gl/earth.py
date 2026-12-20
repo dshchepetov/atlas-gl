@@ -162,6 +162,7 @@ class Region:
         for topic in ["land", "lakes"]:
             for rings in child.geography(topic):
                 cv2.fillPoly(land, rings, int(topic == "land"))
+        terrain = land.copy()
         if desc.get("rivers", True):
             for line in child.geography("rivers_lake_centerlines"):
                 cv2.polylines(land, [line], False, 0, 3)
@@ -169,6 +170,7 @@ class Region:
             width = obj.get("width_km", obj.get("width", 9) * self.width / size)
             curve = pix(child.xy(obj["path"]))
             cv2.polylines(land, [curve], False, 0, max(1, round(width * size / child.width)))
+        self.detail_river = (terrain > land).astype("u1")
         coast = cv2.distanceTransform(land, cv2.DIST_L2, 5) - cv2.distanceTransform(
             1 - land, cv2.DIST_L2, 5
         )
@@ -212,6 +214,7 @@ class Region:
                 cv2.fillPoly(field, rings, int(topic == "land"))
         if self.file:
             field = self.mask.copy()
+        terrain = field.copy()
         flow = np.zeros((size, size, 2), "f4")
 
         def river(path, w):
@@ -236,6 +239,7 @@ class Region:
                 if "width_km" in obj
                 else int(obj.get("width", 9)),
             )
+        self.river = (terrain > field).astype("u1")
         np.save(out / "current.npy", cv2.GaussianBlur(flow, (11, 11), 1.75))
         C = np.clip(
             cv2.distanceTransform(field, cv2.DIST_L2, 5)

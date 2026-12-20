@@ -58,8 +58,11 @@ def fetch_vectors():
 
 
 def main():
+    if sys.argv[1:2] == ["cast"]:
+        return subprocess.call([sys.executable, "-B", str(ENGINE / "cast"), *sys.argv[2:]])
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("cast", help="Build and render animated cats and people")
     commands.add_parser("doctor", help="Check the graphics context, font support and FFmpeg")
     commands.add_parser(
         "fetch-vectors", help="Download Natural Earth layers for custom online regions"

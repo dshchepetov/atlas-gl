@@ -1,0 +1,471 @@
+{
+  "channel": "studio",
+  "fps": 60,
+  "performances": {
+    "signal": {
+      "seconds": 4.3,
+      "tracks": {
+        "left": "hip",
+        "right": [
+          [
+            0,
+            "explain"
+          ],
+          [
+            0.46,
+            "wave"
+          ],
+          [
+            1.23,
+            "wave"
+          ],
+          [
+            1.65,
+            "one"
+          ],
+          [
+            2.2,
+            "one"
+          ],
+          [
+            2.6,
+            "two"
+          ],
+          [
+            3.08,
+            "two"
+          ],
+          [
+            3.61,
+            "thumbs_up"
+          ]
+        ],
+        "face": [
+          [
+            0,
+            "smile"
+          ],
+          [
+            0.7,
+            "grin"
+          ],
+          [
+            1.54,
+            "curious"
+          ],
+          [
+            2.34,
+            "curious"
+          ],
+          [
+            2.64,
+            "awe"
+          ],
+          [
+            3.28,
+            "smile"
+          ],
+          [
+            3.7,
+            "grin"
+          ]
+        ],
+        "head": [
+          [
+            0,
+            "tilt_left"
+          ],
+          [
+            0.76,
+            "front"
+          ],
+          [
+            1.7,
+            "right"
+          ],
+          [
+            2.52,
+            "right"
+          ],
+          [
+            3.36,
+            "front"
+          ]
+        ],
+        "gaze": [
+          [
+            0,
+            "center"
+          ],
+          [
+            1.26,
+            "center"
+          ],
+          [
+            1.49,
+            "right"
+          ],
+          [
+            2.7,
+            "right"
+          ],
+          [
+            2.98,
+            "center"
+          ]
+        ]
+      },
+      "moves": [
+        [
+          0.43,
+          "wave_r",
+          0.83,
+          0.65
+        ],
+        [
+          1.24,
+          "blink",
+          0.16
+        ],
+        [
+          2.43,
+          "nod",
+          0.43,
+          0.65
+        ],
+        [
+          3.61,
+          "wink_l",
+          0.5
+        ]
+      ]
+    },
+    "scroll": {
+      "seconds": 3,
+      "tracks": {
+        "left": [
+          [
+            0,
+            "lower"
+          ],
+          [
+            0.69,
+            "read"
+          ],
+          [
+            1.22,
+            "read"
+          ],
+          [
+            1.81,
+            "show"
+          ],
+          [
+            2.88,
+            "show"
+          ]
+        ],
+        "right": [
+          [
+            0,
+            "hip"
+          ],
+          [
+            0.95,
+            "hip"
+          ],
+          [
+            1.57,
+            "chest"
+          ],
+          [
+            2.06,
+            "point_phone"
+          ],
+          [
+            2.5,
+            "point_phone"
+          ],
+          [
+            3,
+            "chest"
+          ]
+        ],
+        "head": [
+          [
+            0,
+            "down"
+          ],
+          [
+            0.72,
+            "left"
+          ],
+          [
+            1.5,
+            "left"
+          ],
+          [
+            2.02,
+            "front"
+          ]
+        ],
+        "gaze": [
+          [
+            0,
+            "down_left"
+          ],
+          [
+            1.21,
+            "down_left"
+          ],
+          [
+            1.74,
+            "center"
+          ]
+        ],
+        "face": [
+          [
+            0,
+            "curious"
+          ],
+          [
+            1,
+            "startled"
+          ],
+          [
+            1.7,
+            "smirk"
+          ],
+          [
+            2.22,
+            "grin"
+          ]
+        ]
+      },
+      "moves": [
+        [
+          0.8,
+          "startle",
+          0.45
+        ],
+        [
+          1.42,
+          "blink",
+          0.18
+        ],
+        [
+          2.24,
+          "nod",
+          0.52,
+          0.58
+        ]
+      ]
+    },
+    "drink": {
+      "seconds": 3.2,
+      "stance": "sit",
+      "tracks": {
+        "right": [
+          [
+            0,
+            "carry"
+          ],
+          [
+            0.78,
+            "toast"
+          ],
+          [
+            1.12,
+            "toast"
+          ],
+          [
+            1.71,
+            "sip"
+          ],
+          [
+            2.34,
+            "sip"
+          ],
+          [
+            3.09,
+            "carry"
+          ]
+        ],
+        "left": "lap",
+        "face": [
+          [
+            0,
+            "smile"
+          ],
+          [
+            0.76,
+            "grin"
+          ],
+          [
+            1.46,
+            "smile"
+          ],
+          [
+            1.73,
+            "relief"
+          ],
+          [
+            2.54,
+            "relief"
+          ],
+          [
+            2.96,
+            "smile"
+          ]
+        ],
+        "gaze": [
+          [
+            0,
+            "down_right"
+          ],
+          [
+            0.65,
+            "center"
+          ],
+          [
+            1.26,
+            "center"
+          ],
+          [
+            1.61,
+            "down_right"
+          ],
+          [
+            2.5,
+            "down_right"
+          ],
+          [
+            2.8,
+            "center"
+          ]
+        ]
+      },
+      "moves": [
+        [
+          0.72,
+          "nod",
+          0.37,
+          0.6
+        ],
+        [
+          1.8,
+          "gulp",
+          0.47,
+          0.7
+        ]
+      ]
+    }
+  },
+  "shots": [
+    {
+      "id": "Count",
+      "scene": "actor",
+      "take": "signal",
+      "frames": 258,
+      "camera": [
+        [
+          0,
+          [
+            635,
+            823,
+            1.1
+          ]
+        ],
+        [
+          1.69,
+          [
+            659,
+            829,
+            1.24
+          ]
+        ],
+        [
+          3.1,
+          [
+            659,
+            829,
+            1.24
+          ]
+        ],
+        [
+          3.83,
+          [
+            610,
+            819,
+            1.13
+          ]
+        ]
+      ],
+      "cue": "@silent Wave, count to two and confirm.",
+      "source": "Original Sam hand animation",
+      "check": "Look at the thumb web, finger roots and turn of the wrist."
+    },
+    {
+      "id": "Phone",
+      "scene": "actor",
+      "take": "scroll",
+      "frames": 180,
+      "camera": [
+        [
+          0,
+          [
+            489,
+            850,
+            1.13
+          ]
+        ]
+      ],
+      "cue": "@silent Read, look up, point at the phone.",
+      "source": "Original matched prop exercise",
+      "check": "All four fingers curl around the case in order."
+    },
+    {
+      "id": "Cup",
+      "scene": "actor",
+      "take": "drink",
+      "frames": 192,
+      "camera": [
+        [
+          0,
+          [
+            590,
+            836,
+            1.18
+          ]
+        ],
+        [
+          1.75,
+          [
+            591,
+            786,
+            1.35
+          ]
+        ],
+        [
+          2.43,
+          [
+            591,
+            786,
+            1.35
+          ]
+        ],
+        [
+          3.2,
+          [
+            590,
+            836,
+            1.18
+          ]
+        ]
+      ],
+      "cue": "@silent A toast, a sip and a look up.",
+      "source": "Original Sam prop exercise",
+      "check": "The hand wraps around the handle. The cup follows the lips."
+    }
+  ]
+}

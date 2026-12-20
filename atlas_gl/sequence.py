@@ -51,27 +51,59 @@ def trace_surface(region, route, e, index):
             e.get("dated_source") and e.get("connection_reason") and e["style"] == "diplomacy",
             "symbolic link needs evidence; do not use for travel",
         )
+    length = np.linalg.norm(np.diff(route, axis=0), axis=-1).sum() * region.width / 3072.0
+    # Check between mover positions too. A short crossing through a headland can
+    # disappear in an aggregate percentage on a Mediterranean-scale route.
+    if expected == "water":
+        dist = np.r_[0, np.cumsum(np.linalg.norm(np.diff(route, axis=0), axis=-1))]
+        count = max(
+            len(route),
+            min(65537, 1 + int(np.ceil(dist[-1] * 2 * getattr(region, "detail_factor", 1)))),
+        )
+        route = np.column_stack(
+            [np.interp(np.linspace(0, dist[-1], count), dist, x) for x in route.T]
+        )
     coast = getZ(region.coast, route)
+    river = getZ(region.river, route) > 0.5 if expected == "land" else np.zeros(len(route), bool)
     tolerance = np.full_like(coast, 2.25)
     if hasattr(region, "detail_coast"):
         uv = (route - region.detail_center) * region.detail_factor
         take = np.max(np.abs(uv), axis=1) < 1020
         coast[take] = getZ(region.detail_coast, uv[take])
+        if expected == "land":
+            river[take] = getZ(region.detail_river, uv[take]) > 0.5
         tolerance[take] /= region.detail_factor
     wrong = (coast if expected == "water" else -coast) > tolerance
-    # Landings, quay and trailhead may be inland. Keep the central 94% under test.
-    wrong[:16] = False
-    wrong[-16:] = False
+    # A quay can be inland. Only excuse the contiguous run from an actual
+    # endpoint, never a separate island near the start or end of the voyage.
+    margin = min(int(0.03 * len(route)), int(12 * (len(route) - 1) / max(0.001, length)))
+    for side in (wrong, wrong[::-1]):
+        if side[0]:
+            side[: min(margin, int(np.argmax(~side)))] = False
+    crossings = int(np.count_nonzero(wrong & river))
+    # Retain long travel along a river as an error even for a land route.
+    for a, b in np.flatnonzero(np.diff(np.r_[False, wrong & river, False])).reshape(-1, 2):
+        if b - a < 8:
+            wrong[a:b] = False
     runs = np.diff(np.where(np.r_[True, ~wrong, True])[0]) - 1
-    length = np.linalg.norm(np.diff(route, axis=0), axis=-1).sum() * region.width / 3072.0
     fraction = float(wrong.mean())
+    spans = np.flatnonzero(np.diff(np.r_[False, wrong, False])).reshape(-1, 2)
+    locations = [
+        (region.origin + route[(a + b - 1) // 2] / region.scale).round(4).tolist()
+        for a, b in spans[:12]
+    ]
     return dict(
         layer=index,
         surface=expected,
         samples=len(route),
         wrong_fraction=round(fraction, 5),
+        crossing_ll=locations,
+        river_samples=crossings,
         longest_km=round(float(runs.max() * length / (len(route) - 1)), 3),
-        incompatible=bool(expected != "connection" and (fraction > 0.065 or runs.max() >= 22)),
+        incompatible=bool(
+            expected != "connection"
+            and (wrong.any() if expected == "water" else fraction > 0.065 or runs.max() >= 22)
+        ),
     )
 
 

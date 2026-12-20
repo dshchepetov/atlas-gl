@@ -1,0 +1,32 @@
+{
+  "channel": "studio",
+  "fps": 30,
+  "shots": [
+    {
+      "id": "Nerve",
+      "frames": 162,
+      "scene": "nerve",
+      "cue": "@silent Diagram of signal attenuation",
+      "source": "Study of FA_S2/FA_S3, FA3+FA4. No medical measurements.",
+      "check": "Compare the transmitted train, local reduction and recovery.",
+      "no_contact_reason": "The pressure region and fibre are continuous schematic fields."
+    },
+    {
+      "id": "Drum",
+      "frames": 123,
+      "scene": "membrane",
+      "cue": "@silent Show the anchored membrane recover",
+      "source": "Illustrative deformation only, EP_S4 / EP1+EP3.",
+      "check": "Centre bends then settles. Both endpoints stay fixed."
+    },
+    {
+      "id": "Inlet",
+      "frames": 129,
+      "scene": "flow",
+      "cue": "@silent Changing tracer temperature in a passage",
+      "source": "CN_S2, CN3+CN4, qualitative path only.",
+      "check": "Cold tracers become warm inside the passage.",
+      "no_contact_reason": "Flow particles in a channel, no grip or planted extremity."
+    }
+  ]
+}
