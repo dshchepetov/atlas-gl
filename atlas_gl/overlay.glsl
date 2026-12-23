@@ -184,6 +184,25 @@ void main(){
    frag=vec4(tint,opacity*alpha(st,value));
  }else if(mode==12.){
    frag=harbour();
+ }else if(mode==14.){
+   // A screen-space falloff under the labels, following the event on the map.
+   float d=length((st-.5)*box.zw/value*vec2(.80,1.));
+   frag=vec4(tint,opacity*smoothstep(.15,.55,d));
+ }else if(mode==13.){
+   // Lower the old control colour, furl, and raise the new colour on one staff.
+   float staff=1.-smoothstep(.028,.049,abs(st.x-.123));
+   vec3 metal=mix(vec3(.141,.071,.032),vec3(.994,.802,.455),1.-smoothstep(.004,.033,abs(st.x-.113)));
+   float hoist=abs(phase*2.-1.);
+   float x=(st.x-.13)/(.25+.53*hoist);
+   float fold=9.6*x-3.1*time+.26*sin(11.*x-4.1*time);
+   float y=(st.y-.28-.44*hoist-x*(.043*sin(fold)+.036*sin(fold*.57)-.061*x))/(.125+.19*hoist);
+   float hem=max(abs(y)-.5,max(-x,x-.98+.14*(1.-2.*abs(y))));
+   float cloth=1.-smoothstep(-.012,.025,hem);
+   vec3 dye=mix(vec3(.085,.406,.68),vec3(.86,.115,.132),smoothstep(.43,.57,phase));
+   dye=mix(dye,vec3(.989,.795,.385),smoothstep(-.094,-.046,hem));
+   dye*=.86+.25*cos(fold)+.09*sin(2.*fold);
+   dye=mix(dye,vec3(.094,.042,.029),smoothstep(-.041,-.015,hem));
+   frag=vec4(mix(metal,dye,cloth),opacity*max(staff,cloth));
  }else{
    frag=vec4(tint,opacity);
  }

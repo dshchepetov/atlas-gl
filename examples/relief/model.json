@@ -1,0 +1,312 @@
+{
+ "format": "16:9",
+ "lang": "en",
+ "fps": 30,
+ "seconds": 10,
+ "era": "218 BC",
+ "focus": "Hannibal goes round the sea and over the Alps because Rome controls the water",
+ "source": "Second Punic War, Polybius III and Livy XXI. The pass is disputed, the line follows one of the proposed valleys. Borders drawn by hand for this example at overview scale",
+ "rights": "demo",
+ "look": {
+  "material": "model",
+  "paint": {
+   "0": "gold",
+   "1": "red"
+  },
+  "routes": {
+   "3": "orange"
+  }
+ },
+ "camera": [
+  [
+   0,
+   0.6,
+   40.3,
+   1750,
+   34,
+   -8
+  ],
+  [
+   4,
+   3.6,
+   42.8,
+   1300,
+   40,
+   -4
+  ],
+  [
+   7,
+   6.2,
+   44.8,
+   560,
+   44,
+   2
+  ],
+  [
+   10,
+   7.0,
+   45.05,
+   300,
+   42,
+   4
+  ]
+ ],
+ "assets": {},
+ "layers": [
+  {
+   "kind": "date",
+   "screen": [
+    0.12,
+    0.9
+   ],
+   "text": "218 BC",
+   "size": 46,
+   "in": 0,
+   "out": 10,
+   "cue": "date"
+  },
+  {
+   "kind": "realm",
+   "slot": 0,
+   "meaning": "control",
+   "rings": [
+    [
+     [
+      -6.2,
+      36.4
+     ],
+     [
+      -6.8,
+      38.5
+     ],
+     [
+      -4,
+      40.3
+     ],
+     [
+      -1.2,
+      41.4
+     ],
+     [
+      0.7,
+      41.2
+     ],
+     [
+      0.9,
+      40.6
+     ],
+     [
+      -0.4,
+      38.8
+     ],
+     [
+      -2.2,
+      36.6
+     ]
+    ]
+   ],
+   "dated_source": "Carthaginian Spain south of the Ebro, 218 BC",
+   "uncertainty": "hand-drawn inland edge",
+   "in": 0.2,
+   "out": 7,
+   "cue": "Carthage"
+  },
+  {
+   "kind": "realm",
+   "slot": 1,
+   "meaning": "control",
+   "rings": [
+    [
+     [
+      8.2,
+      44.0
+     ],
+     [
+      8.9,
+      44.6
+     ],
+     [
+      10.0,
+      45.2
+     ],
+     [
+      12.6,
+      45.2
+     ],
+     [
+      12.5,
+      44.0
+     ],
+     [
+      14.5,
+      42.2
+     ],
+     [
+      18.6,
+      40.0
+     ],
+     [
+      16.0,
+      37.6
+     ],
+     [
+      12.2,
+      37.4
+     ],
+     [
+      12.0,
+      41.4
+     ],
+     [
+      10.2,
+      43.2
+     ],
+     [
+      8.8,
+      44.1
+     ]
+    ]
+   ],
+   "dated_source": "Rome and its allies in Italy, 218 BC",
+   "uncertainty": "hand-drawn, Cisalpine land recently annexed",
+   "in": 0.8,
+   "out": 10,
+   "cue": "Rome"
+  },
+  {
+   "kind": "route",
+   "style": "campaign",
+   "path": [
+    [
+     -0.95,
+     37.75
+    ],
+    [
+     -0.5,
+     39.0
+    ],
+    [
+     -0.1,
+     40.0
+    ],
+    [
+     0.75,
+     40.85
+    ],
+    [
+     1.9,
+     41.6
+    ],
+    [
+     2.75,
+     42.25
+    ],
+    [
+     3.0,
+     43.05
+    ],
+    [
+     4.0,
+     43.75
+    ],
+    [
+     4.75,
+     44.15
+    ],
+    [
+     5.0,
+     44.85
+    ],
+    [
+     5.75,
+     45.25
+    ],
+    [
+     6.4,
+     45.2
+    ],
+    [
+     6.95,
+     45.2
+    ],
+    [
+     7.35,
+     45.12
+    ]
+   ],
+   "in": 0.6,
+   "land": 8.6,
+   "out": 10,
+   "cue": "march",
+   "represents": "axis",
+   "side": "attack",
+   "dated_source": "March of 218 BC after Polybius III",
+   "size": 150
+  },
+  {
+   "kind": "label",
+   "role": "place",
+   "ll": [
+    -0.98,
+    37.62
+   ],
+   "text": "New Carthage",
+   "size": 38,
+   "in": 0.2,
+   "out": 2.7,
+   "cue": "new carthage"
+  },
+  {
+   "kind": "label",
+   "role": "place",
+   "ll": [
+    4.8,
+    43.95
+   ],
+   "text": "Rhône",
+   "size": 38,
+   "in": 3.8,
+   "out": 8,
+   "cue": "rhône"
+  },
+  {
+   "kind": "label",
+   "role": "region",
+   "ll": [
+    6.9,
+    44.5
+   ],
+   "text": "Alps",
+   "size": 56,
+   "in": 5.2,
+   "out": 10,
+   "cue": "alps"
+  },
+  {
+   "kind": "label",
+   "role": "place",
+   "ll": [
+    7.7,
+    45.07
+   ],
+   "text": "Taurini",
+   "size": 40,
+   "in": 7.2,
+   "out": 10,
+   "cue": "taurini"
+  },
+  {
+   "kind": "label",
+   "role": "sea",
+   "ll": [
+    4.4,
+    40.9
+   ],
+   "text": "Mediterranean Sea",
+   "size": 35,
+   "in": 1.2,
+   "out": 5.4,
+   "cue": "mediterranean sea"
+  }
+ ]
+}

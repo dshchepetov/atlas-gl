@@ -32,6 +32,28 @@ Every shot is 1.5–90 seconds long and must fit an integer number of frames at 
 
 For a closer flight, start from [terrain.json](../examples/terrain.json). `spatial` describes the reason for the move and what changes. Its `probe` identifies three instants and three map points. When showing a climb, keep all three anchors on the route and set `route_layer` to the zero-based route index. Atlas checks elevation change and samples visibility from the rendered depth buffer. This is a framing aid. It cannot verify the historical route.
 
+### States, fronts and area names
+
+[frontline.json](../examples/frontline.json) uses most of these fields. It runs offline on the supplied Alps grid.
+
+| Layer | Field | Meaning |
+| --- | --- | --- |
+| `label` | `role` | `territory`, `region` or `sea` lays the name on the ground along an arc |
+| `label` | `curve`, `angle` | bend from 0.025 to 0.14, turn from -50 to 50 degrees |
+| `route` | `represents: "front"` | a line held by an army, drawn flat with a pale edge. Needs `style: "campaign"` |
+| `route` | `side` | `attack` in red, `defence` in blue. Needs a `dated_source` |
+| `route` | `established` | the front is there from the first frame |
+| `route` | `break`, `split_at` | the second when a finished lane or front parts, and where along the line |
+| `route` | `depart`, `hold_until`, `withdraw` | when an army or ship leaves, how long it waits at the end, and `[start, end, position]` for a retreat |
+| `route` | `style: "street"`, `pulse_on_stop` | an old street, and one flash at the point where a gold route stops |
+| `realm` | `hatch` | occupied land in stripes |
+| `realm` | `wipe` | `["enter" or "leave", start, end, west, east]`, a change of rule that crosses the ground between two longitudes |
+| `realm` | `meaning: "supply"` | the area that a depot or a port can feed |
+| `route` | `lines: 2` | a double city wall |
+| `date` | `period_ticks` | 2 to 12 ticks under one range of years |
+
+A city with `focus` dims the ground around it for a moment.
+
 ### A different part of the world
 
 Run `python atlas.py fetch-vectors` once to download Natural Earth physical layers. Remove `map_data` from **a copy** of a map scene. Choose a new `origin` and `width_km`, then update the camera, path, labels and any probes. The next render downloads Terrarium elevation tiles and stores them under `cache/geo/`. Only use this option when network access is intended. Keep the region local, avoid polar limits and check the [geographic credits](../CREDITS.md) for your destination.

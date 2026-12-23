@@ -1,14 +1,15 @@
 """Rasterize labels and route ribbons at the final viewport scale."""
 
+import math
 from functools import lru_cache
 from math import cos, pi, sin
 
 import cv2
 import numpy as np
 from common import fontdir, getZ, mix, sm
-from glkit import attr, bind, glbuf, tex, u
+from glkit import Target, attr, bind, glbuf, tex, u
 from OpenGL import GL as g
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 from route_clip import visible_runs
 from scipy.ndimage import gaussian_filter1d
 
@@ -84,27 +85,86 @@ def halo(p, w, h, a, col=black):
     draw(5, p, w, h, a, col=col)
 
 
+@lru_cache(64)
+def _face(family, subset):
+    return ImageFont.truetype(str(fontdir / (family + "-" + subset + ".woff2")), 48)
+
+
+@lru_cache(2048)
+def _subset(family, ch):
+    # Cyrillic punctuation, diacritics and historic names cross WOFF2 subset boundaries.
+    primary = "cyrillic" if 1024 <= ord(ch) < 1328 else "latin"
+    for subset in dict.fromkeys((primary, "latin", "cyrillic", "latin-ext", "cyrillic-ext")):
+        if not (fontdir / (family + "-" + subset + ".woff2")).is_file():
+            continue
+        face = _face(family, subset)
+        mask = face.getmask(ch)
+        if (mask.getbbox() or ch in " \u00a0\u202f") and bytes(mask) != bytes(
+            face.getmask(chr(0x10FFFF))
+        ):
+            return subset
+    raise ValueError(
+        f"Atlas: no glyph U+{ord(ch):04X} in {family}. Use a character the bundled fonts have."
+    )
+
+
+def arc_ink(txt, fonts, family, size, spacing, bend):
+    # Each glyph stays rigid on a shared baseline. Bend is signed rise / advance.
+    faces = [fonts[_subset(family, ch)] for ch in txt]
+    widths = [f.getlength(ch) for ch, f in zip(txt, faces)]
+    length = sum(widths) + spacing * 3 * (len(txt) - 1)
+    if length <= 0 or length > 4920 or not 0 < abs(bend) <= 0.14:
+        raise ValueError(f"Invalid region title or curvature: {txt}")
+    pad = 6 * size
+    image = Image.new("L", (int(length) + 2 * pad, 2 * pad + int(abs(bend) * length) + 2))
+    left = 0.0
+    for ch, f, w in zip(txt, faces, widths):
+        t = (left + w / 2) / length - 0.5
+        # PIL's screen y is downward, a positive bend arches up.
+        y = pad + length * (4 * bend * t * t + max(0.0, -bend))
+        if not ch.isspace():
+            stamp = Image.new("L", (2 * pad, 2 * pad))
+            ImageDraw.Draw(stamp).text(
+                (pad - w / 2, pad),
+                ch,
+                font=f,
+                anchor="ls",
+                fill=255,
+                stroke_width=1 if size < 70 else 2,
+            )
+            stamp = stamp.rotate(
+                -math.degrees(math.atan(8 * bend * t)), resample=Image.Resampling.BICUBIC
+            )
+            x0, y0 = round(left + w / 2), round(y) - pad
+            tile = (x0, y0, x0 + 2 * pad, y0 + 2 * pad)
+            image.paste(ImageChops.lighter(image.crop(tile), stamp), tile)
+        left += w + 3 * spacing
+    return image
+
+
 @lru_cache(None)
-def labeltex(txt, size, kind, spacing):
+def labeltex(txt, size, kind, spacing, bend=0.0):
     family = {
         "title": "CormorantGaramond-700-normal",
         "italic": "CormorantGaramond-600-italic",
         "small": "Oswald-500-normal",
         "serif": "PTSerif-700-normal",
     }[kind]
-    fonts = [
-        ImageFont.truetype(str(fontdir / (family + "-" + lang + ".woff2")), size * 3)
-        for lang in ["latin", "cyrillic"]
-    ]
+    fonts = {
+        subset: ImageFont.truetype(str(fontdir / (family + "-" + subset + ".woff2")), size * 3)
+        for subset in {_subset(family, ch) for ch in txt}
+    }
     im = Image.new("L", (5200, 740))
     d = ImageDraw.Draw(im)
     x = 145
     for ch in txt:
-        f = fonts[int(1024 <= ord(ch) < 1328)]
+        f = fonts[_subset(family, ch)]
         d.text((x, 434), ch, fill=255, font=f, anchor="ls", stroke_width=(1 if size < 70 else 2))
         x += f.getlength(ch) + spacing * 3.0
     if x > im.width - 95 or size > 135:
         raise ValueError(f"Shorten title or reduce type size: {txt}")
+    if bend:
+        im = arc_ink(txt, fonts, family, size, spacing, bend)
     a, b, w, h = im.getbbox()
     buf = np.array(im.crop((a - 91, b - 78, w + 91, h + 78)))
     shadow = np.minimum(
@@ -132,15 +192,18 @@ def label(
     align=0,
     shade=0.47,
     scale=1.0,
+    bend=0.0,
 ):
     if op < 0.003:
         return
-    tx, w, h = labeltex(txt, size, kind, spacing)
+    tx, w, h = labeltex(txt, size, kind, spacing, bend)
     w *= scale
     h *= scale
     q = xy(p, align * (w * 0.5 - 29), 0)
     if op > 0.72:
-        c.shot.text_bounds(txt, q, w - 60 * scale, h - 52 * scale)
+        bw, bh = w - 60 * scale, h - 52 * scale
+        co, si = abs(cos(rot)), abs(sin(rot))
+        c.shot.text_bounds(txt, q, bw * co + bh * si, bh * co + bw * si)
     if shade > 0.0:
         halo(q, w * 1.63, h * 2.15, shade * op)
     draw(2, q, w, h, op, tx, col, rot=rot)
@@ -159,7 +222,52 @@ def rule(p, w, op, angle=0.0):
     draw(6, p, w, 3.8, op, col=gold, rot=angle)
 
 
-def trail(path, amount, op=1.0, style=0, gap=0, start=0, flat=False, contact=None):
+@lru_cache(maxsize=1)
+def _front_resources(w, h):
+    return c.load("front"), Target(w, h, depth=False, fmt=g.GL_R8)
+
+
+def _front(p, op, attacking=False):
+    # Each instance covers one finite segment, with round caps at both ends.
+    # The mask uses the native multisample canvas. Never sample it while drawing to it.
+    segments = np.ascontiguousarray(np.column_stack((p[:-1], p[1:])), dtype="f4")
+    program, mask = _front_resources(c.frame.w, c.frame.h)
+    g.glUseProgram(program)
+    u(program, "canvas", *c.canvas)
+    u(program, "alpha", op)
+    u(program, "attacking", float(attacking))
+    g.glBindVertexArray(stroke)
+    g.glBindBuffer(g.GL_ARRAY_BUFFER, buffer)
+    g.glBufferSubData(g.GL_ARRAY_BUFFER, 0, segments.nbytes, segments)
+    g.glVertexAttribDivisor(0, 1)
+    try:
+        mask.use()
+        bind(13, 0)
+        u(program, "composite", 0.0)
+        g.glClearBufferfv(g.GL_COLOR, 0, np.zeros(4, "f4"))
+        g.glBlendEquation(g.GL_MAX)
+        g.glDrawArraysInstanced(g.GL_TRIANGLE_STRIP, 0, 4, len(segments))
+    finally:
+        g.glBlendEquation(g.GL_FUNC_ADD)
+        g.glVertexAttribDivisor(0, 0)
+        c.frame.use()
+    bind(13, mask.tex)
+    u(program, "composite", 1.0)
+    g.glDrawArrays(g.GL_TRIANGLE_STRIP, 0, 4)
+
+
+def trail(
+    path,
+    amount,
+    op=1.0,
+    style=0,
+    gap=0,
+    start=0,
+    flat=False,
+    contact=None,
+    stop=None,
+    defence=False,
+):
     if op < 0.002 or amount < 0.002:
         return
     height = (
@@ -167,13 +275,15 @@ def trail(path, amount, op=1.0, style=0, gap=0, start=0, flat=False, contact=Non
     )
     endpoint = None
     for pts, tip in visible_runs(path, height, amount, c.vp, c.canvas):
-        end = _stroke(pts, op, style, gap if tip else 0, start, contact if tip else None)
+        end = _stroke(
+            pts, op, style, gap if tip else 0, start, contact if tip else None, stop, defence
+        )
         if tip:
             endpoint = end
     return endpoint
 
 
-def _stroke(pts, op, style, gap, start, contact):
+def _stroke(pts, op, style, gap, start, contact, stop=None, defence=False):
     s = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=-1))]
     h = s[-1] - gap
     if h < start + 1:
@@ -187,7 +297,10 @@ def _stroke(pts, op, style, gap, start, contact):
         delta = contact - p[-1]
         p += delta * sm(h - max(64.0, 3.0 * np.linalg.norm(delta)), h, ds)[:, None]
     end = p[-1]
-    if style in (0, 1, 3, 5):
+    if style in (4, 9):
+        _front(p, op, style == 9)
+        return end
+    if style in (0, 1, 3, 5, 6, 7, 8):
         # Include both caps in the strip. The shader measures distance to a finite stroke.
         u0, u1 = p[1] - p[0], p[-1] - p[-2]
         p = np.vstack(
@@ -200,7 +313,7 @@ def _stroke(pts, op, style, gap, start, contact):
         ds = np.r_[start - 22.0, ds, h + 22.0]
     n = np.gradient(p, axis=0)
     n = n[:, ::-1] * [1, -1] / np.maximum(0.00001, np.linalg.norm(n, axis=1)[:, None])
-    width = 142.0 if style == 4 else 48.0 if style == 2 else 19.0
+    width = 48.0 if style == 2 else 27.0 if style == 6 else 19.0
     if style == 2:
         n[-min(38, len(n)) :] = n[-min(38, len(n))]
     ink = np.empty((len(p), 2, 4), "f4")
@@ -210,9 +323,10 @@ def _stroke(pts, op, style, gap, start, contact):
     g.glUseProgram(pen)
     u(pen, "canvas", *c.canvas)
     g.glBindVertexArray(stroke)
+    u(pen, "defence", float(defence))
     u(pen, "style", style)
     u(pen, "alpha", op)
-    u(pen, "time", c.timer)
+    u(pen, "time", min(c.timer, stop) if stop is not None else c.timer)
     u(pen, "head", h - start)
     g.glBindBuffer(g.GL_ARRAY_BUFFER, buffer)
     g.glBufferSubData(g.GL_ARRAY_BUFFER, 0, ink.nbytes, ink)

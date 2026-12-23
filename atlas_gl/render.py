@@ -215,6 +215,12 @@ def scene(t, overlays=True):
                 u(prog, "patchCenter", *local["center"])
                 u(prog, "patchScale", local["factor"])
             u(prog, "extraRealms", *shot.extra_realms(t))
+            u(prog, "supplyMasks", *shot.supply_masks())
+            if prog == mapid:
+                hatch, axis, sign = shot.realm_marks(shot.spec["layers"], t, shot.region)
+                u(prog, "hatchMasks", *hatch)
+                u(prog, "wipeAt", *axis)
+                u(prog, "wipeSign", *sign)
         u(prog, "capital", *origin)
         u(prog, "snowLine", snowLine)
         u(prog, "boat", *a)

@@ -1,10 +1,34 @@
 # Atlas GL
 
+**Одна карта в шести материалах.**
+
+[![Карта Византии 1025 года в шести видах](docs/looks.jpg)](docs/RELIEF.md)
+
+[Шоурил на минуту](https://github.com/dshchepetov/atlas-gl/releases/latest/download/Atlas-GL-relief-RU.mp4) · [Скачать исходники](https://github.com/dshchepetov/atlas-gl/archive/refs/heads/main.zip) · [English](README.md)
+
+Atlas GL собирает план с картой для документального фильма из одного файла JSON. Новый рельефный режим вырезает горы и ступенчатое дно по настоящим высотам, покрывает государства лаком или сусальным золотом и ставит названия на карту объёмными буквами. В комплекте шесть сцен. Нужны Python, FFmpeg и Chrome, Edge или Chromium.
+
+```sh
+python -m pip install -r requirements.txt -r requirements-relief.txt
+python atlas.py relief examples/relief/parchment.json --check
+python atlas.py relief examples/relief/parchment.json --draft
+```
+
+Команда с `--check` за несколько секунд находит корабль, который идёт по суше, и название, которое вылезает за кадр. При первом запуске для нового района программа скачает карту высот. Материал задаётся полем `look.material`: `model`, `mosaic`, `parchment`, `engraving`, `staff` или `paper`. [Все поля и примеры, на английском](docs/RELIEF.md).
+
+| [Ганнибал, 218 г. до н. э.](examples/relief/model.json) | [Юстиниан, 554 год](examples/relief/mosaic.json) | [Египет, 1798 год](examples/relief/engraving.json) |
+| --- | --- | --- |
+| ![Путь Ганнибала через Альпы](docs/relief-model.jpg) | ![Завоевания Юстиниана](docs/relief-mosaic.jpg) | ![Французский флот у Александрии](docs/relief-engraving.jpg) |
+
+В обычном режиме карт появились линии фронта, штриховка занятых земель и названия, изогнутые по местности. Посмотреть их можно командой `python atlas.py demo frontline --draft`.
+
+## Персонажи
+
 **Один кот моргает, второй косится на него. Человек разводит руками.**
 
 [![Два кота и человек в вязаной жилетке](docs/cast.png)](docs/Cast.mp4)
 
-[Посмотреть пример](docs/Cast.mp4) · [Скачать исходники](https://github.com/dshchepetov/atlas-gl/archive/refs/heads/main.zip) · [Персонажи и одежда](atlas_gl/cast/README.md)
+[Посмотреть пример](docs/Cast.mp4) · [Персонажи и одежда](atlas_gl/cast/README.md)
 
 К картам, рельефу и городам в Atlas GL добавились две анимированные 3D-модели. У кота 49 костей и 28 движений. У человека 61 кость и 14 движений. В обеих руках отдельно двигаются пальцы. Движение ткани рассчитано заранее. Для экспорта моделей достаточно Python и зависимостей проекта.
 
@@ -20,15 +44,15 @@ python atlas.py cast --export output/wardrobe
 
 **Зачем делать крюк в два километра по дороге в город?**
 
-[![Золотая линия пересекает мост и проходит через ворота](docs/crossing.gif)](https://github.com/dshchepetov/atlas-gl/releases/latest)
+[![Золотая линия пересекает мост и проходит через ворота](docs/crossing.gif)](https://github.com/dshchepetov/atlas-gl/releases/tag/v0.2.1)
 
-[**Скачать движок в ZIP**](https://github.com/dshchepetov/atlas-gl/archive/refs/heads/main.zip) · [Ролик на русском, 30 секунд](https://github.com/dshchepetov/atlas-gl/releases/latest/download/Atlas-GL-RU.mp4) · [English](README.md)
+[**Скачать движок в ZIP**](https://github.com/dshchepetov/atlas-gl/archive/refs/heads/main.zip) · [Ролик на русском, 30 секунд](https://github.com/dshchepetov/atlas-gl/releases/download/v0.2.1/Atlas-GL-RU.mp4) · [English](README.md)
 
 Atlas GL помогает авторам документальных фильмов объяснить, как местность влияет на ход событий. В ролике дорога по долине длиннее прямой примерно на два километра. Зато её высшая точка почти на 900 метров ниже. На мосту масштаб меняется. Стоит сдвинуть путь на шесть метров, и он упрётся в башню.
 
 Для сравнения двух подходов к Штерцингу движок берёт высоты из цифровой модели рельефа. В городке он проверяет пересечения пути со стенами, прохождение через заданный проём и видимость трёх выбранных точек с камеры. Переход от общего плана к виду с моста позволяет увидеть, как дорога проходит под башней.
 
-Камера, маршрут и время появления надписей задаются в JSON. Команда `demo` запускает семь готовых сцен. Городок по мотивам Штерцинга в Южном Тироле собирается на компьютере из кода и карты высот. После установки зависимостей все примеры работают без интернета.
+Камера, маршрут и время появления надписей задаются в JSON. Команда `demo` запускает восемь готовых сцен. Городок по мотивам Штерцинга в Южном Тироле собирается на компьютере из кода и карты высот. После установки зависимостей все примеры работают без интернета.
 
 | [Overview](examples/overview.json) | [Terrain](examples/terrain.json) | [Diorama](examples/diorama.json) |
 | --- | --- | --- |
@@ -60,7 +84,7 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe atlas.py render examples/my-route.json --name my-first-take
 ```
 
-Для другого дубля укажите новое имя. Для остальных примеров замените `diorama` в команде `demo` на `overview`, `terrain`, `approach`, `gate`, `flyover` или `portrait`. Последний вариант использует отдельную вертикальную камеру 1080 × 1920.
+Для другого дубля укажите новое имя. Для остальных примеров замените `diorama` в команде `demo` на `overview`, `terrain`, `approach`, `gate`, `flyover`, `frontline` или `portrait`. Последний вариант использует отдельную вертикальную камеру 1080 × 1920.
 
 Релиз проверен на Windows x64, Python 3.13 и RTX 4090. Остальные конфигурации пока не проверялись. На macOS штатный OpenGL не поддерживает требуемую версию. В режиме `--draft` качество просчёта снижается, геометрия города остаётся полной.
 

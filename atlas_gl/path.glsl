@@ -1,5 +1,5 @@
 uniform vec2 canvas;
-uniform float style,time,span,alpha,head;
+uniform float style,time,span,alpha,head,defence;
 #ifdef VERTEX
 layout(location=0) in vec4 data;
 out vec2 uv;
@@ -13,7 +13,17 @@ out vec4 frag;
 float cut(float d,float w){return 1.-smoothstep(w-.74,w+.74,d);}
 void main(){
  float a=abs(uv.x),x=uv.y,l=head-x;
- if(style==5.){
+ if(style==7.||style==8.){
+    float d=length(vec2(a,max(0.,max(-x,-l))));
+    if(style==8.)d*=2.6;
+    float joint=abs(mod(x+mod(floor(uv.x/5.),2.)*5.,10.)-5.);
+    vec3 stone=mix(vec3(.32,.23,.16),vec3(.69,.565,.407),.75+.18*sin(floor(x/10.)*5.+floor(uv.x/5.)));
+    stone*=.77+.23*smoothstep(0.,1.1,min(joint,abs(mod(uv.x,5.)-2.5)));
+    vec3 edge=mix(vec3(.126,.08,.048),vec3(.88,.77,.57),cut(d,13.8));
+    frag=vec4(mix(edge,stone,cut(d,11.8)),alpha*cut(d,16.)*(style==8.?.64:1.));
+    return;
+ }
+ if(style==5.||style==6.){
     // Dated overview symbol along the actual alignment. World shots use real architecture.
     float v=uv.x;
     float buttress=1.-smoothstep(5.,6.,abs(mod(x+21.,42.)-21.));
@@ -55,19 +65,16 @@ void main(){
     float w=(10.5+3.4*taper);
     float chevron=step(0.,l)*step(l,59.);
     w=mix(w,.58*l,chevron);
-    vec3 red=mix(vec3(.40,.017,.024),vec3(.975,.195,.093),clamp(.65-.42*uv.x/max(1.,w),0.,1.));
-    red+=.086*vec3(1.,.82,.33)*cos(.147*l-3.1*time);
+    vec3 low=mix(vec3(.40,.017,.024),vec3(.02,.09,.29),defence);
+    vec3 high=mix(vec3(.975,.195,.093),vec3(.10,.645,.94),defence);
+    vec3 body=mix(low,high,clamp(.65-.42*uv.x/max(1.,w),0.,1.));
+    body+=.086*vec3(1.,.82,.33)*cos(.147*l-3.1*time);
     vec3 col=mix(vec3(.196,.038,.024),vec3(1.,.806,.45),cut(a,w+2.2));
-    col=mix(col,red,cut(a,w));
+    col=mix(col,body,cut(a,w));
     float pulse=mod(l+.44*a+time*54.,64.);
     col+=.52*vec3(1.,.58,.211)*cut(abs(pulse-32.),1.8)*cut(a,w-2.)*step(64.,l);
     float opacity=max(cut(a,w+3.56),.48*exp(-abs(a-w)*.125));
     frag=vec4(col,alpha*opacity*smoothstep(-1.,8.,l));
- }else if(style==4.){
-    // Soft-edged sweep following a campaign, never drawn as a territorial border.
-    float reach=94.+19.*sin(.029*x)+8.*sin(.089*x+.3*time);
-    float weight=(1.-smoothstep(.42*reach,1.38*reach,a))*smoothstep(0.,54.,l);
-    frag=vec4(mix(vec3(.07,.022,.015),vec3(.39,.072,.018),exp(-l*.012)),weight*alpha*.86);
  }else{
     float dx=mod(x-time*30.,17.)-8.5;
     float dist=length(vec2(a,dx));

@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 ENGINE = ROOT / "atlas_gl"
-DEMOS = ("overview", "terrain", "approach", "diorama", "gate", "flyover", "portrait")
+DEMOS = ("overview", "frontline", "terrain", "approach", "diorama", "gate", "flyover", "portrait")
 
 
 def doctor():
@@ -60,9 +60,14 @@ def fetch_vectors():
 def main():
     if sys.argv[1:2] == ["cast"]:
         return subprocess.call([sys.executable, "-B", str(ENGINE / "cast"), *sys.argv[2:]])
+    if sys.argv[1:2] == ["relief"]:
+        return subprocess.call(
+            [sys.executable, "-B", str(ENGINE / "relief/render.py"), *sys.argv[2:]]
+        )
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("cast", help="Build and render animated cats and people")
+    commands.add_parser("relief", help="Render a map as carved relief, mosaic, parchment or print")
     commands.add_parser("doctor", help="Check the graphics context, font support and FFmpeg")
     commands.add_parser(
         "fetch-vectors", help="Download Natural Earth layers for custom online regions"

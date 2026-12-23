@@ -1,0 +1,330 @@
+{
+  "format": "16:9",
+  "seconds": 10,
+  "fps": 30,
+  "era": "1917",
+  "focus": "The front leaves the Isonzo and stops on the Piave",
+  "lang": "en",
+  "rights": "demo",
+  "source": "Twelfth Battle of the Isonzo, 24 October to 12 November 1917. Lines drawn by hand at overview scale for this example",
+  "origin": [
+    11.38,
+    46.17
+  ],
+  "width_km": 938,
+  "map_data": "assets/maps/alps.npz",
+  "snow_m": 2300,
+  "clouds": 0.5,
+  "vegetation": 0.85,
+  "sun": [
+    -0.62,
+    0.62,
+    0.49
+  ],
+  "relief": 0.019,
+  "camera": [
+    [
+      0,
+      12.25,
+      45.95,
+      455,
+      24,
+      4
+    ],
+    [
+      5,
+      12.35,
+      45.95,
+      415,
+      27,
+      0
+    ],
+    [
+      10,
+      12.25,
+      45.95,
+      385,
+      29,
+      -4
+    ]
+  ],
+  "layers": [
+    {
+      "kind": "date",
+      "screen": [
+        0.13,
+        0.9
+      ],
+      "text": "October 1917",
+      "size": 46,
+      "in": 0,
+      "out": 10,
+      "cue": "date",
+      "next_date": {
+        "text": "November 1917",
+        "at": 5.4,
+        "dated_source": "Italian line on the Piave from 12 November 1917"
+      }
+    },
+    {
+      "kind": "realm",
+      "slot": 1,
+      "meaning": "control",
+      "hatch": true,
+      "rings": [
+        [
+          [
+            11.78,
+            45.93
+          ],
+          [
+            12.0,
+            45.89
+          ],
+          [
+            12.25,
+            45.82
+          ],
+          [
+            12.5,
+            45.68
+          ],
+          [
+            12.72,
+            45.53
+          ],
+          [
+            13.1,
+            45.62
+          ],
+          [
+            13.6,
+            45.77
+          ],
+          [
+            13.65,
+            45.95
+          ],
+          [
+            13.66,
+            46.27
+          ],
+          [
+            13.3,
+            46.5
+          ],
+          [
+            12.95,
+            46.6
+          ],
+          [
+            12.3,
+            46.62
+          ],
+          [
+            11.86,
+            46.43
+          ],
+          [
+            11.6,
+            46.05
+          ]
+        ]
+      ],
+      "dated_source": "Occupied from November 1917",
+      "uncertainty": "hand-drawn, about 10 km",
+      "in": 4.0,
+      "out": 10,
+      "cue": "occupied land"
+    },
+    {
+      "kind": "route",
+      "style": "campaign",
+      "represents": "front",
+      "side": "defence",
+      "established": true,
+      "dated_source": "Front on the Isonzo, 1915 to October 1917",
+      "path": [
+        [
+          10.45,
+          46.53
+        ],
+        [
+          10.52,
+          46.15
+        ],
+        [
+          10.85,
+          45.9
+        ],
+        [
+          11.18,
+          45.79
+        ],
+        [
+          11.5,
+          45.93
+        ],
+        [
+          11.62,
+          46.07
+        ],
+        [
+          11.86,
+          46.43
+        ],
+        [
+          12.3,
+          46.62
+        ],
+        [
+          12.95,
+          46.6
+        ],
+        [
+          13.3,
+          46.5
+        ],
+        [
+          13.66,
+          46.27
+        ],
+        [
+          13.64,
+          45.95
+        ],
+        [
+          13.58,
+          45.81
+        ]
+      ],
+      "in": 0,
+      "land": 0.4,
+      "out": 5.2,
+      "cue": "front on the Isonzo"
+    },
+    {
+      "kind": "route",
+      "style": "campaign",
+      "represents": "front",
+      "side": "defence",
+      "dated_source": "Front on the Piave from 12 November 1917",
+      "path": [
+        [
+          10.45,
+          46.53
+        ],
+        [
+          10.52,
+          46.15
+        ],
+        [
+          10.85,
+          45.9
+        ],
+        [
+          11.18,
+          45.79
+        ],
+        [
+          11.5,
+          45.93
+        ],
+        [
+          11.8,
+          45.88
+        ],
+        [
+          12.0,
+          45.88
+        ],
+        [
+          12.25,
+          45.8
+        ],
+        [
+          12.48,
+          45.66
+        ],
+        [
+          12.72,
+          45.54
+        ]
+      ],
+      "in": 5.2,
+      "land": 6.6,
+      "out": 10,
+      "cue": "front on the Piave"
+    },
+    {
+      "kind": "route",
+      "style": "campaign",
+      "represents": "axis",
+      "side": "attack",
+      "dated_source": "Attack from Tolmein, 24 October 1917",
+      "path": [
+        [
+          13.75,
+          46.2
+        ],
+        [
+          13.35,
+          46.08
+        ],
+        [
+          12.9,
+          45.98
+        ],
+        [
+          12.45,
+          45.93
+        ]
+      ],
+      "in": 2.4,
+      "land": 5.0,
+      "out": 7.4,
+      "cue": "attack"
+    },
+    {
+      "kind": "label",
+      "role": "territory",
+      "ll": [
+        12.95,
+        46.86
+      ],
+      "text": "AUSTRIA-HUNGARY",
+      "size": 46,
+      "in": 0.3,
+      "out": 10,
+      "cue": "country"
+    },
+    {
+      "kind": "label",
+      "role": "territory",
+      "ll": [
+        11.45,
+        45.42
+      ],
+      "text": "ITALY",
+      "size": 48,
+      "in": 0.3,
+      "out": 10,
+      "cue": "country"
+    },
+    {
+      "kind": "label",
+      "role": "sea",
+      "ll": [
+        13.0,
+        45.28
+      ],
+      "text": "ADRIATIC SEA",
+      "font": "italic",
+      "size": 36,
+      "angle": -8,
+      "in": 0.8,
+      "out": 10,
+      "cue": "sea"
+    }
+  ]
+}

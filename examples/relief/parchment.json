@@ -1,0 +1,199 @@
+{
+ "format": "16:9",
+ "lang": "en",
+ "fps": 30,
+ "seconds": 9,
+ "era": "1191",
+ "focus": "Richard I leaves Sicily in April, stops at Crete, Rhodes and Cyprus and reaches Acre in June",
+ "source": "Itinerary of the fleet of Richard I, 10 April to 8 June 1191. Sea track drawn by hand",
+ "rights": "demo",
+ "look": {
+  "material": "parchment"
+ },
+ "camera": [
+  [
+   0,
+   17.6,
+   37.4,
+   1250,
+   36,
+   -8
+  ],
+  [
+   3,
+   22.6,
+   36.4,
+   1500,
+   34,
+   -4
+  ],
+  [
+   9,
+   31.2,
+   34.8,
+   1150,
+   42,
+   6
+  ]
+ ],
+ "assets": {
+  "town": {
+   "path": "examples/relief/town.png",
+   "source": "Drawn for Atlas GL",
+   "license": "MIT",
+   "rights": "verified"
+  },
+  "cog": {
+   "path": "examples/relief/cog.png",
+   "source": "Drawn for Atlas GL",
+   "license": "MIT",
+   "rights": "verified"
+  }
+ },
+ "layers": [
+  {
+   "kind": "date",
+   "screen": [
+    0.88,
+    0.9
+   ],
+   "text": "April 1191",
+   "size": 46,
+   "in": 0,
+   "out": 9,
+   "cue": "date",
+   "next_date": {
+    "text": "June 1191",
+    "at": 6.6,
+    "dated_source": "Arrival at Acre on 8 June 1191"
+   }
+  },
+  {
+   "kind": "route",
+   "style": "gold",
+   "path": [
+    [
+     15.62,
+     38.08
+    ],
+    [
+     15.7,
+     37.75
+    ],
+    [
+     17.2,
+     37.0
+    ],
+    [
+     20.4,
+     36.0
+    ],
+    [
+     22.8,
+     35.82
+    ],
+    [
+     24.6,
+     35.72
+    ],
+    [
+     26.6,
+     35.8
+    ],
+    [
+     28.05,
+     35.9
+    ],
+    [
+     30.0,
+     35.5
+    ],
+    [
+     32.2,
+     34.45
+    ],
+    [
+     33.4,
+     34.35
+    ],
+    [
+     34.15,
+     33.45
+    ]
+   ],
+   "in": 0.4,
+   "land": 7.6,
+   "out": 9,
+   "cue": "fleet",
+   "transport": "ship",
+   "asset": "cog",
+   "size": 104
+  },
+  {
+   "kind": "city",
+   "ll": [
+    15.55,
+    38.19
+   ],
+   "asset": "town",
+   "text": "Messina",
+   "size": 92,
+   "in": 0,
+   "out": 2.5,
+   "cue": "messina"
+  },
+  {
+   "kind": "city",
+   "ll": [
+    35.2,
+    32.93
+   ],
+   "asset": "town",
+   "text": "Acre",
+   "size": 100,
+   "in": 5.4,
+   "out": 9,
+   "cue": "acre",
+   "focus": true
+  },
+  {
+   "kind": "label",
+   "role": "place",
+   "ll": [
+    24.9,
+    35.2
+   ],
+   "text": "Crete",
+   "size": 40,
+   "in": 2.2,
+   "out": 7.4,
+   "cue": "crete"
+  },
+  {
+   "kind": "label",
+   "role": "place",
+   "ll": [
+    33.1,
+    35.0
+   ],
+   "text": "Cyprus",
+   "size": 44,
+   "in": 4.6,
+   "out": 9,
+   "cue": "cyprus"
+  },
+  {
+   "kind": "label",
+   "role": "sea",
+   "ll": [
+    21.6,
+    35.0
+   ],
+   "text": "Ionian Sea",
+   "size": 38,
+   "in": 0.6,
+   "out": 4.4,
+   "cue": "ionian sea"
+  }
+ ]
+}

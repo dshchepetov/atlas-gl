@@ -1,12 +1,34 @@
 # Atlas GL
 
+**One map, six materials.**
+
+[![The same map of Byzantium in 1025 as a model, a mosaic, parchment, an engraving, a staff map and cut paper](docs/looks.jpg)](docs/RELIEF.md)
+
+[Watch the one-minute showreel](https://github.com/dshchepetov/atlas-gl/releases/latest/download/Atlas-GL-relief-EN.mp4) · [Relief maps guide](docs/RELIEF.md) · [Get the source ZIP](https://github.com/dshchepetov/atlas-gl/archive/refs/heads/main.zip) · [По-русски](README.ru.md)
+
+Atlas GL turns a JSON file into a map shot for a documentary. The new relief renderer carves real mountains and a stepped sea floor, lays states on the ground as lacquer or gold leaf and stands their names on the map as solid letters. Six example scenes are included. You need Python, FFmpeg and Chrome, Edge or Chromium.
+
+```sh
+python -m pip install -r requirements.txt -r requirements-relief.txt
+python atlas.py relief examples/relief/parchment.json --check
+python atlas.py relief examples/relief/parchment.json --draft
+```
+
+`--check` finds a ship that crosses land and a name that runs out of the frame before you spend time on a render. The first run of a region downloads its elevation tiles.
+
+| [Hannibal, 218 BC](examples/relief/model.json) | [Justinian, 554](examples/relief/mosaic.json) | [Egypt, 1798](examples/relief/engraving.json) |
+| --- | --- | --- |
+| ![Hannibal's route over the Alps on a carved model](docs/relief-model.jpg) | ![Justinian's conquests in mosaic](docs/relief-mosaic.jpg) | ![The French fleet near Alexandria on an engraving](docs/relief-engraving.jpg) |
+
+## Characters
+
 **One cat blinks. The other gives him a look. The human has no idea why.**
 
 [![Two cats and a shrugging man in a teal sweater and a cap](docs/cast.png)](docs/Cast.mp4)
 
-[Watch the two-second demo](docs/Cast.mp4) · [Change a character](atlas_gl/cast/README.md) · [Get the source ZIP](https://github.com/dshchepetov/atlas-gl/archive/refs/heads/main.zip) · [По-русски](README.ru.md)
+[Watch the two-second demo](docs/Cast.mp4) · [Change a character](atlas_gl/cast/README.md)
 
-Atlas GL now renders animated characters as well as terrain, streets and maps. Try the two skinned GLBs, 42 actions and a JSON wardrobe. With the dependencies below installed, run the following in a fresh checkout.
+Atlas GL also renders animated characters as well as terrain, streets and maps. Try the two skinned GLBs, 42 actions and a JSON wardrobe. With the dependencies below installed, run the following in a fresh checkout.
 
 ```sh
 python atlas.py cast --still output/friends.png --time 0.87
@@ -19,15 +41,15 @@ The two cats share one rig. [Edit their profiles](atlas_gl/cast/duet.json) to ch
 
 **Why would a traveller take the longer road into town?**
 
-[![An amber route crosses a stone bridge, disappears beneath a gate and turns into the town square](docs/crossing.gif)](https://github.com/dshchepetov/atlas-gl/releases/latest)
+[![An amber route crosses a stone bridge, disappears beneath a gate and turns into the town square](docs/crossing.gif)](https://github.com/dshchepetov/atlas-gl/releases/tag/v0.2.1)
 
-[**Download the source**](https://github.com/dshchepetov/atlas-gl/archive/refs/heads/main.zip) · [30s film in English](https://github.com/dshchepetov/atlas-gl/releases/latest/download/Atlas-GL-EN.mp4) · [Ролик на русском](https://github.com/dshchepetov/atlas-gl/releases/latest/download/Atlas-GL-RU.mp4) · [Руководство на русском](README.ru.md)
+[**Download the source**](https://github.com/dshchepetov/atlas-gl/archive/refs/heads/main.zip) · [30s film in English](https://github.com/dshchepetov/atlas-gl/releases/download/v0.2.1/Atlas-GL-EN.mp4) · [Ролик на русском](https://github.com/dshchepetov/atlas-gl/releases/download/v0.2.1/Atlas-GL-RU.mp4) · [Руководство на русском](README.ru.md)
 
 Atlas GL helps documentary filmmakers show how terrain and architecture shape a journey. In the film above, the valley route adds about two kilometres. Its highest point is almost 900 metres lower than the direct crossing. At the town gate, a six-metre alignment error sends the route into a tower.
 
 The renderer samples an elevation grid to compare the approaches. In a model town it checks the path against actual triangles and tests what the camera can see at three selected moments. The gate shot lets you follow the same animation from the bridge deck and from above. [See how the measurements and collision test work](docs/SCENES.md#why-the-road-bends).
 
-Direct the lens and time the route in a JSON file. Python and OpenGL render a PNG or H.264 video on your GPU. All seven built-in demos run offline after setup, including the town inspired by Sterzing (Vipiteno), South Tyrol.
+Direct the lens and time the route in a JSON file. Python and OpenGL render a PNG or H.264 video on your GPU. All eight built-in demos run offline after setup, including the town inspired by Sterzing (Vipiteno), South Tyrol.
 
 | [Overview](examples/overview.json) | [Terrain](examples/terrain.json) | [Diorama](examples/diorama.json) |
 | --- | --- | --- |
@@ -77,6 +99,7 @@ python atlas.py demo approach --draft
 python atlas.py demo gate --frame 5.2 6.7 7.6
 python atlas.py demo flyover
 python atlas.py demo portrait --draft
+python atlas.py demo frontline --draft
 python atlas.py render examples/diorama.json --name crossing-v2
 ```
 

@@ -7,6 +7,8 @@ layout(binding=9) uniform sampler2D radiance;
 layout(binding=11) uniform sampler2D current;
 layout(binding=12) uniform sampler2D localTopo;
 uniform vec2 patchCenter,extraRealms;
+uniform vec4 supplyMasks;
+uniform vec4 hatchMasks, wipeAt, wipeSign;
 uniform float patchScale;
 uniform vec3 sun,eye;
 uniform float time,region,advance,after,focus,control,highlight,fight;
@@ -139,8 +141,17 @@ void main(){
     float capture=1.-smoothstep(radius-13.,radius+12.,e);
     vec3 wine=mix(vec3(.95,.595,.157),vec3(.76,.178,.085),capture);
     vec3 blue=vec3(.174,.43,.613);
-    float zone=region*smoothstep(-3.,14.,bound.x);
-    float north=advance*smoothstep(-3.,13.,bound.y);
+    // Productive hinterlands have no hard administrative rim or conquest wave.
+    vec4 activeArea=vec4(region,advance,extraRealms);
+    vec4 political=activeArea*(vec4(1.)-supplyMasks);
+    if(any(notEqual(wipeSign,vec4(0.)))){
+        vec4 cut=smoothstep(vec4(-6.),vec4(6.),(wipeAt-p.x)*wipeSign);
+        political*=mix(vec4(1.),cut,abs(wipeSign));
+    }
+    vec4 supply=supplyMasks*activeArea*smoothstep(vec4(0.),vec4(19.),bound);
+    float grainBelt=max(max(supply.x,supply.y),max(supply.z,supply.w));
+    float zone=political.x*smoothstep(-3.,14.,bound.x);
+    float north=political.y*smoothstep(-3.,13.,bound.y);
     grass=mix(grass,wine*(.81+.35*gold),zone*.57);
     grass=mix(grass,blue*(.81+.39*gold),north*.68);
     grass=mix(grass,vec3(.234,.602,.442)*(.8+.34*gold),extraRealms.x*smoothstep(-3.,14.,bound.z)*.73);
@@ -153,6 +164,14 @@ void main(){
     vec3 res=sqrt(max(vec3(0.),grass*grass*energy+direct*spec*.38));
     res*=vec3(1.04,1.015,.991)*clamp(ao,.83,1.14);
     res+=vec3(.023,.026,.03);
+    if(any(greaterThan(hatchMasks,vec4(0.)))){
+        // World-space lines stay with the land while the camera is moving.
+        float phase=(p.x-p.y)/24.;
+        float aa=clamp(fwidth(phase)*.55,.006,.12);
+        float stroke=1.-smoothstep(.115-aa,.115+aa,abs(fract(phase)-.5));
+        float mask=dot(political*hatchMasks,smoothstep(vec4(.7),vec4(4.),bound));
+        res=mix(res,vec3(.95,.83,.57),.63*stroke*min(1.,mask));
+    }
     float burn=fight*exp(-dot(p-capital,p-capital)/5800.)*(.92+.10*sin(time*13.8)+.065*sin(time*29.57));
     res+=vec3(.48,.169,.018)*burn;
     vec3 rim=mix(vec3(1.,.795,.364),vec3(1.,.294,.134),capture);

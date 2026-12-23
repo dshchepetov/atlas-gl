@@ -1,0 +1,266 @@
+{
+ "format": "16:9",
+ "lang": "en",
+ "fps": 30,
+ "seconds": 8,
+ "era": "1994",
+ "focus": "The tunnel joins two road and rail systems under the narrowest part of the Channel",
+ "source": "Channel Tunnel, opened on 6 May 1994. Alignment simplified between the two portals",
+ "rights": "demo",
+ "look": {
+  "material": "paper",
+  "routes": {
+   "3": "orange"
+  }
+ },
+ "camera": [
+  [
+   0,
+   1.2,
+   50.7,
+   560,
+   28,
+   -4
+  ],
+  [
+   3.4,
+   1.45,
+   50.95,
+   230,
+   38,
+   0
+  ],
+  [
+   8,
+   1.5,
+   50.98,
+   150,
+   44,
+   5
+  ]
+ ],
+ "assets": {},
+ "layers": [
+  {
+   "kind": "date",
+   "screen": [
+    0.12,
+    0.9
+   ],
+   "text": "May 1994",
+   "size": 46,
+   "in": 0,
+   "out": 8,
+   "cue": "date"
+  },
+  {
+   "kind": "realm",
+   "slot": 0,
+   "meaning": "control",
+   "rings": [
+    [
+     [
+      -6,
+      49.8
+     ],
+     [
+      -6,
+      55
+     ],
+     [
+      -1.5,
+      55.5
+     ],
+     [
+      2.2,
+      53
+     ],
+     [
+      2.0,
+      51.45
+     ],
+     [
+      1.55,
+      51.08
+     ],
+     [
+      0.9,
+      50.5
+     ],
+     [
+      -2,
+      50.2
+     ]
+    ]
+   ],
+   "dated_source": "United Kingdom, 1994",
+   "uncertainty": "coast only",
+   "in": 0.3,
+   "out": 8,
+   "cue": "United Kingdom"
+  },
+  {
+   "kind": "realm",
+   "slot": 1,
+   "meaning": "control",
+   "rings": [
+    [
+     [
+      -5,
+      48
+     ],
+     [
+      -1.9,
+      49.9
+     ],
+     [
+      1.4,
+      50.15
+     ],
+     [
+      1.45,
+      50.9
+     ],
+     [
+      2.55,
+      51.1
+     ],
+     [
+      2.65,
+      50.8
+     ],
+     [
+      3.2,
+      50.75
+     ],
+     [
+      4.2,
+      50.0
+     ],
+     [
+      6.4,
+      49.4
+     ],
+     [
+      8,
+      49
+     ],
+     [
+      7,
+      47
+     ],
+     [
+      -2,
+      46
+     ]
+    ]
+   ],
+   "dated_source": "France, 1994",
+   "uncertainty": "generalised land border",
+   "in": 0.9,
+   "out": 8,
+   "cue": "France"
+  },
+  {
+   "kind": "route",
+   "style": "diplomacy",
+   "path": [
+    [
+     1.13,
+     51.095
+    ],
+    [
+     1.3,
+     51.09
+    ],
+    [
+     1.5,
+     51.02
+    ],
+    [
+     1.68,
+     50.95
+    ],
+    [
+     1.78,
+     50.925
+    ]
+   ],
+   "in": 3.0,
+   "land": 4.8,
+   "out": 8,
+   "cue": "tunnel",
+   "surface": "connection",
+   "union": true,
+   "represents": "axis",
+   "dated_source": "Opened 6 May 1994",
+   "connection_reason": "rail tunnel under the sea bed",
+   "size": 60
+  },
+  {
+   "kind": "label",
+   "role": "place",
+   "ll": [
+    1.13,
+    51.12
+   ],
+   "text": "Folkestone",
+   "size": 42,
+   "in": 2.6,
+   "out": 8,
+   "cue": "folkestone"
+  },
+  {
+   "kind": "label",
+   "role": "place",
+   "ll": [
+    1.86,
+    50.93
+   ],
+   "text": "Calais",
+   "size": 42,
+   "in": 3.2,
+   "out": 8,
+   "cue": "calais"
+  },
+  {
+   "kind": "measure",
+   "ll": [
+    1.45,
+    51.02
+   ],
+   "value": 50,
+   "unit": "km",
+   "size": 44,
+   "cue": "length",
+   "in": 4.6,
+   "out": 8
+  },
+  {
+   "kind": "label",
+   "role": "territory",
+   "ll": [
+    0.55,
+    51.35
+   ],
+   "text": "England",
+   "size": 48,
+   "in": 0.6,
+   "out": 8,
+   "cue": "england"
+  },
+  {
+   "kind": "label",
+   "role": "territory",
+   "ll": [
+    2.1,
+    50.62
+   ],
+   "text": "France",
+   "size": 42,
+   "in": 1.4,
+   "out": 8,
+   "cue": "france"
+  }
+ ]
+}

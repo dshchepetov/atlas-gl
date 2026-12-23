@@ -25,11 +25,18 @@ For new regions check the [data sources](https://github.com/tilezen/joerd/blob/m
 
 Bundled Latin and Cyrillic font subsets carry the SIL Open Font License 1.1. The accompanying files include copyright notices and the full terms.
 
+* [Forum](atlas_gl/relief/fonts/forum-OFL.txt), relief maps
 * [Cormorant Garamond](assets/fonts/cormorantgaramond-OFL.txt)
 * [IBM Plex Mono](assets/fonts/ibmplexmono-OFL.txt)
 * [Oswald](assets/fonts/oswald-OFL.txt)
 * [PT Serif](assets/fonts/ptserif-OFL.txt)
 
+## Relief examples
+
+The ships and the walled town in [examples/relief](examples/relief) were drawn for this repository and are covered by the MIT license. Borders and routes in the six scenes are drawn by hand at overview scale from the sources named in each file. Elevation, coasts and rivers come from Terrarium tiles and Natural Earth, with the credits above.
+
 ## Showreel
 
-All visuals in the release videos and the README previews come from the supplied examples. The v0.2.0 release videos use an edited excerpt of *Alpine Pass*, an instrumental generated with Google Flow Music. This recording is included in the mixed videos only and is outside the MIT code license. For a local rebuild, [score.py](examples/showreel/score.py) supplies an alternative synthesized cue. The trailers include the map and terrain credits above. The Python dependencies and FFmpeg are installed separately.
+The v0.3.0 videos show the example scenes and one map of Byzantium in 1025. The two city drawings and the ship on that map, also seen in [looks.jpg](docs/looks.jpg), belong to the author's own films. They are not part of the repository and not covered by the MIT license. The music was generated with Google Flow Music, some of the sounds come from Mixkit and ElevenLabs. Both are included in the mixed videos only.
+
+All visuals in the v0.2 release videos and the other README previews come from the supplied examples. The v0.2.0 release videos use an edited excerpt of *Alpine Pass*, an instrumental generated with Google Flow Music. This recording is included in the mixed videos only and is outside the MIT code license. For a local rebuild, [score.py](examples/showreel/score.py) supplies an alternative synthesized cue. The trailers include the map and terrain credits above. The Python dependencies and FFmpeg are installed separately.
