@@ -6,6 +6,8 @@
 
 [Шоурил на минуту](https://github.com/dshchepetov/atlas-gl/releases/latest/download/Atlas-GL-relief-RU.mp4) · [Скачать исходники](https://github.com/dshchepetov/atlas-gl/archive/refs/heads/main.zip) · [English](README.md)
 
+[Посмотрите ролик в браузере](https://shchepetov.com/atlas-gl/) и сравните, как выглядит один и тот же берег Средиземного моря на мозаике, пергаменте и бумажной аппликации.
+
 Atlas GL собирает план с картой для документального фильма из одного файла JSON. Новый рельефный режим вырезает горы и ступенчатое дно по настоящим высотам, покрывает государства лаком или сусальным золотом и ставит названия на карту объёмными буквами. В комплекте шесть сцен. Нужны Python, FFmpeg и Chrome, Edge или Chromium.
 
 ```sh

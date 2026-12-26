@@ -6,6 +6,8 @@
 
 [Watch the one-minute showreel](https://github.com/dshchepetov/atlas-gl/releases/latest/download/Atlas-GL-relief-EN.mp4) · [Relief maps guide](docs/RELIEF.md) · [Get the source ZIP](https://github.com/dshchepetov/atlas-gl/archive/refs/heads/main.zip) · [По-русски](README.ru.md)
 
+[Watch the map in your browser](https://shchepetov.com/en/atlas-gl/) and compare the same Mediterranean coastline in mosaic, parchment and cut paper.
+
 Atlas GL turns a JSON file into a map shot for a documentary. The new relief renderer carves real mountains and a stepped sea floor, lays states on the ground as lacquer or gold leaf and stands their names on the map as solid letters. Six example scenes are included. You need Python, FFmpeg and Chrome, Edge or Chromium.
 
 ```sh
